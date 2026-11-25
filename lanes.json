@@ -5,9 +5,72 @@
     {
       "id": 1,
       "title": "Upstream checker control",
-      "status": "Compiling at last observation",
-      "detail": "PEqualNP.Library.L001 — upstream example, not James's theorem. Native verifier built; definitions compilation ongoing.",
+      "status": "Compiled; independent check running",
+      "detail": "5149 build jobs completed, exit 0. Upstream control, not James's theorem.",
       "attempts": 1
+    },
+    {
+      "id": 2,
+      "title": "A/B/R relational composition",
+      "status": "Proposed",
+      "detail": "November 24 ledger research direction; proof not yet executed.",
+      "attempts": 0
+    },
+    {
+      "id": 3,
+      "title": "Reversal and re-entry",
+      "status": "Proposed",
+      "detail": "November 24 ledger research direction; proof not yet executed.",
+      "attempts": 0
+    },
+    {
+      "id": 4,
+      "title": "Nesting and compatible projections",
+      "status": "Proposed",
+      "detail": "November 24 ledger research direction; proof not yet executed.",
+      "attempts": 0
+    },
+    {
+      "id": 5,
+      "title": "Growing lattice / CPs / workflows",
+      "status": "Proposed",
+      "detail": "Mathematical growth, recoverable checkpoints and workflow transitions; separate proof and runtime gates.",
+      "attempts": 0
+    },
+    {
+      "id": 6,
+      "title": "Affine meet and join",
+      "status": "Proposed",
+      "detail": "November 24 ledger research direction; proof not yet executed.",
+      "attempts": 0
+    },
+    {
+      "id": 7,
+      "title": "Affine gluing",
+      "status": "Proposed",
+      "detail": "November 24 ledger research direction; proof not yet executed.",
+      "attempts": 0
+    },
+    {
+      "id": 8,
+      "title": "Exact alternatives",
+      "status": "Proposed",
+      "detail": "November 24 ledger research direction; proof not yet executed.",
+      "attempts": 0
+    },
+    {
+      "id": 9,
+      "title": "Provenance continuity",
+      "status": "Proposed",
+      "detail": "November 24 ledger research direction; proof not yet executed.",
+      "attempts": 0
+    },
+    {
+      "id": 10,
+      "title": "Replay invariants",
+      "status": "Proposed",
+      "detail": "November 24 ledger research direction; proof not yet executed.",
+      "attempts": 0
     }
   ]
 }
