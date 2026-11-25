@@ -1,0 +1,13 @@
+{
+  "observed": "2026-11-25",
+  "connection": "Manual snapshot; automatic publisher not connected",
+  "lanes": [
+    {
+      "id": 1,
+      "title": "Upstream checker control",
+      "status": "Compiling at last observation",
+      "detail": "PEqualNP.Library.L001 — upstream example, not James's theorem. Native verifier built; definitions compilation ongoing.",
+      "attempts": 1
+    }
+  ]
+}
