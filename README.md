@@ -101,14 +101,14 @@ The local LockedState carries a relation, proof of its equality to a fixed root 
 | stage_join | Correspondence with the defined affine join |
 | locked_exact_affine | Root identity alongside exact/residue/affine membership agreement |
 
-These newer declarations are documented from the local source tree; their publication to this repository is pending confirmation.
+Source: [ThreeLatticeSequence](SignalY/ThreeLatticeSequence.lean), [AffineLockedLattice](SignalY/AffineLockedLattice.lean), [AffineBackwardAlignment](SignalY/AffineBackwardAlignment.lean).
 
 ## 03 / Verification
 
 | Recorded checkpoint | Result |
 | :--- | :--- |
 | Lean toolchain | 4.36.0 |
-| Local clean build | 146 jobs completed |
+| Local clean build | 211 jobs completed (local sequence-build log) |
 | Published audit | 24 theorem declarations |
 | Central theorem | Axiom-free |
 | Independent infinite-domain and collision tests | Axiom-free |
@@ -129,6 +129,8 @@ Reference corpus: [Lean 100 Theorems](https://leanprover-community.github.io/100
 An independently formalized Cantor baseline and its injective relational transport passed locally. The exact upstream implementation has not yet been executed.
 
 Each comparative entry requires upstream declaration and revision, baseline verification, meaningful relational representation, carrier hypotheses, transport verification and relevant negative controls. Baseline recreation is not an upstream proof check; neither alone constitutes a comparative pass.
+
+The [external proof library](SignalYExternal/) contains 20 imported modules; this is not a count of full comparative passes.
 
 ## 05 / Source map
 

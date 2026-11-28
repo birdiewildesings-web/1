@@ -1,5 +1,8 @@
 name = "signal-y"
 version = "0.1.0"
-defaultTargets = ["SignalY"]
+defaultTargets = ["SignalY", "SignalYExternal"]
 [[lean_lib]]
 name = "SignalY"
+
+[[lean_lib]]
+name = "SignalYExternal"
