@@ -4,7 +4,7 @@
 
 **Relational mathematics · Representation · Movement · Continuity**
 
-[Architecture](ARCHITECTURE.md) · [Core library](SignalY/) · [External library](SignalYExternal/) · [Research monitor](https://birdiewildesings-web.github.io/1/)
+[Architecture](ARCHITECTURE.md) · [Core library](SignalY/) · [External library](SignalYExternal/)
 
 </div>
 
