@@ -2,7 +2,7 @@
 
 **Relational mathematics · Representation · Movement · Continuity**
 
-[Overview](README.md) · [Source](SignalY/) · [External library](SignalYExternal/) · [Audit](Audit.lean) · [Research monitor](https://birdiewildesings-web.github.io/1/)
+[Overview](README.md) · [Source](SignalY/) · [External library](SignalYExternal/) · [Audit](Audit.lean)
 
 ## 1. Structure
 
@@ -255,7 +255,6 @@ The default build includes SignalY and SignalYExternal. Audit.lean is checked se
 | [lakefile.toml](lakefile.toml) | Build configuration |
 | [lean-toolchain](lean-toolchain) | Toolchain |
 | [archive/](archive/) | Historical source |
-| [index.html](index.html) | Research monitor |
 
 ---
 
