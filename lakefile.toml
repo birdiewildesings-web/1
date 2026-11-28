@@ -1,0 +1,5 @@
+name = "signal-y"
+version = "0.1.0"
+defaultTargets = ["SignalY"]
+[[lean_lib]]
+name = "SignalY"
