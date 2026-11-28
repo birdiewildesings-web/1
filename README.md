@@ -1,194 +1,262 @@
-<div align="center">
+# Signal Y
 
-# S I G N A L　Y
+**Relational mathematics · Representation · Movement · Continuity**
 
-**Relational continuity under changes of representation**
+[Source](SignalY/) · [External library](SignalYExternal/) · [Audit](Audit.lean) · [Research monitor](https://birdiewildesings-web.github.io/1/)
 
-`A / B / R` · `LEAN 4` · `FORMAL MATHEMATICS`
+## 1. Structure
 
-[Core theorem](#01--the-core-theorem) · [Architecture](#02--mathematical-architecture) · [Verification](#03--verification) · [Research monitor](https://birdiewildesings-web.github.io/1/)
+Signal Y connects mathematical structures through recoverable relationships. It operates on carriers, relations, closure, projection, composition and representation changes.
 
-</div>
+A/B/R is the foundational unit:
 
----
+| Component | Definition |
+|---|---|
+| A | Source structure |
+| B | Related structure |
+| R | Relation between A and B |
 
-> When a structure changes representation, what must remain recoverable for its relationships to remain continuous?
+A and B retain their distinction. R specifies their connection. Movement changes the representation or carrier through defined operations. Continuity concerns the relationships retained through that movement.
 
-Signal Y investigates this question through relational composition, lattice structures, carrier compression and formal verification. Its central result characterizes exactly when a representation preserves and reflects every binary relational composition at represented endpoints.
+| Component | Function |
+|---|---|
+| Signal Y | Mathematical structure |
+| Lean | Formal verification |
+| Tracework | Execution and integration |
+| Ledger | Observation, ancestry and recovery |
 
-## Purpose
+## 2. Relational transport
 
-Signal Y is a research programme in relational mathematics and executable continuity. Its starting point is A/B/R: two distinguishable configurations and the relationship connecting them. The objective is to make changes of representation inspectable, reversible where justified, and formally testable rather than treating a representation as the thing it represents.
-
-The programme separates four responsibilities:
-
-| Layer | Responsibility |
-| :--- | :--- |
-| Signal Y | Mathematical definitions, relationships, invariants and boundaries |
-| Lean | Machine-checked statements and proofs |
-| Tracework | Experimental implementation, witness handling and execution |
-| Ledger | Recoverable observational ancestry, proof references and revision history |
-
-The working method is to bound a problem, identify its relation, trace backward to sufficient source conditions, construct a candidate, and test the relation forward. Failed attempts are retained as historical material, not promoted to established evidence. Compression should preserve recoverable ancestry rather than erase it.
-
-## 01 / The core theorem
-
-Let $f : A \\to X$ be a map between arbitrary types. For a binary relation $R$ on $A$, define its represented relation:
+For maps $f:A\to X$ and $g:B\to Y$, the transported relation is
 
 $$
-L_f(R)(x,y) := \\exists a,b,\\ R(a,b) \\land f(a)=x \\land f(b)=y.
+L_{f,g}(R)(x,y)=\exists a,b,\ R(a,b)\land f(a)=x\land g(b)=y.
 $$
 
-Then $f$ is injective if and only if, for every pair of relations $R,S$ and every $a,c\\in A$,
+Injective endpoint maps recover the original relation at represented endpoints. Injectivity of the intermediate map preserves and reflects relational composition.
+
+For a single map $f:A\to X$, the universal composition condition is equivalent to injectivity:
 
 $$
-\\begin{aligned}
-&\\exists x,\\ L_f(R)(f(a),x)\\land L_f(S)(x,f(c))\\\\
-&\\qquad\\Longleftrightarrow \\exists b,\\ R(a,b)\\land S(b,c).
-\\end{aligned}
+\begin{aligned}
+&\exists x,\ L_f(R)(f(a),x)\land L_f(S)(x,f(c))\\
+&\qquad\Longleftrightarrow \exists b,\ R(a,b)\land S(b,c).
+\end{aligned}
 $$
 
-Composition is written in traversal order.
+The equivalence holds for every pair of binary relations and represented endpoints precisely when $f$ is injective.
 
-| Direction | Proof mechanism |
-| :--- | :--- |
-| Preservation and reflection | Injectivity identifies the intermediate witnesses. |
-| Necessity | Singleton relations expose a false composite whenever distinct witnesses collide. |
+Declarations: [recovery, composition, audit, universal](Audit.lean).
 
-**Formal declaration:** [`SignalY.Audit.universal`](Audit.lean). The central theorem is constructive and axiom-free. Companion recovery and composition lemmas address heterogeneous transport.
+## 3. Three lattices
 
-## 02 / Mathematical architecture
+| Structure | Operation | Source |
+|---|---|---|
+| Affine | Closure under the ternary third-point operation; intersection and hull of union | [RecursiveAffine](SignalY/RecursiveAffine.lean), [AffineLattice](SignalY/AffineLattice.lean) |
+| Exact subset | Membership, union, intersection and relational image | [ExactSubset](SignalY/ExactSubset.lean) |
+| Residue cylinder | Nested ternary residues and compatible projection | [ResidueCylinder](SignalY/ResidueCylinder.lean), [CylinderConnection](SignalY/CylinderConnection.lean) |
 
-```mermaid
+The structures retain distinct operations. Their connections are defined by projection, encoding and membership equivalences.
+
+For the defined ternary-word carriers:
+
+$$
+\pi(\operatorname{Hull}(S))=\operatorname{Hull}(\pi(S)).
+$$
+
+Affine closure is the least closed predicate containing the generators. Projection commutes with this closure. Exact projected membership corresponds to membership in the encoded residue stage.
+
+## 4. Affine-first sequencing
+
+~~~mermaid
 flowchart LR
-    A["A · Source"] <-->|"R · Recoverable relation"| B["B · Representation"]
-    A --- E["Exact subsets"]
-    A --- F["Affine hulls"]
-    B --- C["Residue cylinders"]
-    E --- M["Movement & transport"]
-    F --- M
-    C --- M
-    M --- V["Lean verification"]
-```
+    S["Generators"] --> H["Affine hull"]
+    H --> E["Exact projected image"]
+    E --> C["Residue representation"]
+    C --> P["Projected affine hull"]
+    P --> N["Next advance"]
+~~~
 
-The diagram is a conceptual map, not an assertion that the three lattices are equivalent.
+The sequence connects affine closure, exact image and residue encoding. The projected affine hull supplies the carrier for a subsequent advance.
 
-| Structure | Role | Source |
-| :--- | :--- | :--- |
-| Exact subsets | Explicit carrier membership | [ExactSubset](SignalY/ExactSubset.lean) |
-| Affine lattice | Closure, growth and projection | [AffineLattice](SignalY/AffineLattice.lean) |
-| Residue cylinders | Nested carrier representations | [ResidueCylinder](SignalY/ResidueCylinder.lean) |
-| Movement | Relational bridges and composition | [MovementComposition](SignalY/MovementComposition.lean) |
-| Compression | Recovery and transport across carriers | [CompressedTransport](SignalY/CompressedTransport.lean) |
-| Atomic models | Formal element and configuration representations | [AtomicConfiguration](SignalY/AtomicConfiguration.lean) |
+| Declaration | Operation |
+|---|---|
+| cycle | Equivalence of exact, residue and projected affine membership |
+| cycle_closed | Closure of the resulting carrier |
+| cycle_repeat | Composition of two successive stages |
+| stage_join | Correspondence between residue-stage union and affine join |
+| locked_exact_affine | Root identity and stage membership equivalence |
 
-The three lattice structures remain distinct. Noninjective projection supplies a negative boundary: lossy representations are not admitted as universally lossless.
+Sources: [ThreeLatticeSequence](SignalY/ThreeLatticeSequence.lean), [AffineLockedLattice](SignalY/AffineLockedLattice.lean), [AffineProjection](SignalY/AffineProjection.lean).
 
-### Affine-first movement and the locked referent
+## 5. Locked referent
 
-The newer local research connects the three lattices in a specific order: affine closure, exact projected image, residue encoding, and return to the projected affine hull. These stages are not interchangeable arbitrary lattices.
+A locked state contains a relation, its equality to a fixed root relation, and a carrier predicate.
 
-For the defined finite-word carriers, the local theorem cycle establishes the equivalence of membership in the exact projected hull, encoded residue stage and hull of the projected generators. Backward alignment connects a closed target condition to a residual condition on the original generators.
+~~~lean
+structure LockedState (A B : Type)
+    (root : Tracework.Rel A B) (n : Nat) where
+  relation : Tracework.Rel A B
+  identity : relation = root
+  carrier : Word n → Prop
+~~~
 
-The local LockedState carries a relation, proof of its equality to a fixed root relation, and a carrier predicate. Advancing changes the carrier while preserving that relation. The repeated-advance theorem preserves the root across two successive projections and establishes target containment under its stated closure and generator hypotheses. This is a precise invariant, not a claim that all information survives arbitrary projection.
+Advance transforms the carrier and retains the relation and identity field.
 
-| Local declaration | Meaning |
-| :--- | :--- |
-| cycle, cycle_repeat | Agreement of the defined stages and repeated projection |
-| locked_transition, locked_history | Recovery of relation identity under injective representations and transport-equivalence hypotheses |
-| anchored_projection | Forward target containment iff backward residual condition, for a closed target |
-| affine_locked_advance, affine_locked_repeat | Root identity and target alignment under specified advances |
-| stage_join | Correspondence with the defined affine join |
-| locked_exact_affine | Root identity alongside exact/residue/affine membership agreement |
+| Declaration | Relationship |
+|---|---|
+| locked_transition | Transport equivalence corresponds to relation equality under injective endpoint encodings |
+| locked_history | Successive transport equivalences retain the initial relation |
+| advance_locked | Advance retains root identity |
+| advance_alignment | Advanced membership corresponds to the projected affine hull |
+| affine_locked_advance | Root identity and closed-target containment under backward alignment |
+| affine_locked_repeat | Root identity and target containment across two successive advances |
 
-Source: [ThreeLatticeSequence](SignalY/ThreeLatticeSequence.lean), [AffineLockedLattice](SignalY/AffineLockedLattice.lean), [AffineBackwardAlignment](SignalY/AffineBackwardAlignment.lean).
+Source: [ThreeLatticeSequence](SignalY/ThreeLatticeSequence.lean).
 
-## 03 / Verification
+## 6. Movement and backward alignment
 
-| Recorded checkpoint | Result |
-| :--- | :--- |
-| Lean toolchain | 4.36.0 |
-| Local clean build | 213 jobs completed; exit code 0 |
-| Published audit | 24 theorem declarations |
-| Central theorem | Axiom-free |
-| Independent infinite-domain and collision tests | Axiom-free |
+Movement uses relational composition, forward images and residuals.
 
-The 213-job build was independently executed on Windows from published source commit [`040fa1f`](https://github.com/birdiewildesings-web/1/commit/040fa1fa1846b5c068b59b635a6975985f27db29). Source comparison against the local synchronization commit found no differences apart from line endings. Other entries are previously recorded checkpoints, not live CI results. Some application proofs depend on standard Lean axioms.
+For a relation $R$ and predicates $S,Q$:
 
-```sh
-lake build
-lake env lean Audit.lean
-```
+$$
+R_*(S)\subseteq Q\iff S\subseteq R^*(Q).
+$$
 
-## 04 / External theorem programme
+The forward image collects reachable targets. The residual identifies sources whose related targets satisfy the target condition.
+
+For affine-closed targets, backward alignment transfers containment of the projected hull to a condition on the original generators.
+
+| Source | Function |
+|---|---|
+| [MovementBridge](SignalY/MovementBridge.lean) | Parent relations and carrier movement |
+| [MovementAdjunction](SignalY/MovementAdjunction.lean) | Forward/residual correspondence |
+| [MovementComposition](SignalY/MovementComposition.lean) | Nested movement |
+| [AffineBackwardAlignment](SignalY/AffineBackwardAlignment.lean) | Generator-level alignment |
+| [AffineRepeatedHorizon](SignalY/AffineRepeatedHorizon.lean) | Repeated projection |
+| [ProjectionBoundary](SignalY/ProjectionBoundary.lean) | Projection collisions and failure of meet preservation |
+
+## 7. Carrier encoding and recovery
+
+Natural numbers are represented by dependent-width ternary words.
+
+~~~lean
+def Packed := Sigma Word
+
+def pack (z : Nat) : Packed :=
+  ⟨width z, carrier (width z) z⟩
+~~~
+
+$$
+\operatorname{unpack}(\operatorname{pack}(z))=z.
+$$
+
+Exact recovery supplies injectivity. Injectivity supplies relation recovery and composition transport.
+
+| Source | Function |
+|---|---|
+| [CarrierCapacity](SignalY/CarrierCapacity.lean) | Carrier capacity |
+| [MinimalCarrier](SignalY/MinimalCarrier.lean) | Minimal carrier representation |
+| [FastWidth](SignalY/FastWidth.lean) | Width calculation |
+| [FastRecovery](SignalY/FastRecovery.lean) | Exact recovery |
+| [CompressedTransport](SignalY/CompressedTransport.lean) | Packed relation transport |
+| [CompressedComposition](SignalY/CompressedComposition.lean) | Composition across packed carriers |
+| [TelescopingBundle](SignalY/TelescopingBundle.lean) | Bundled relationships |
+
+Projection retains specified projected information. Packing retains the encoded natural number. These are distinct operations.
+
+## 8. Mathematical domains
+
+The library contains formal representations of:
+
+| Domain | Modules |
+|---|---|
+| Ternary words and tetracode | [RelationalContinuity](SignalY/RelationalContinuity.lean), [Proof001](SignalYExternal/Proof001.lean) |
+| Carrier refinement and replay | [CarrierRefinement](SignalY/CarrierRefinement.lean), [RelationReplay](SignalY/RelationReplay.lean), [CompositionReplay](SignalY/CompositionReplay.lean) |
+| Elements and periodic relations | [AtomicRelations](SignalY/AtomicRelations.lean), [PeriodicBridge](SignalY/PeriodicBridge.lean) |
+| Atomic constitution and movement | [AtomicConstitution](SignalY/AtomicConstitution.lean), [AtomicMovement](SignalY/AtomicMovement.lean) |
+| Electron populations and configurations | [ElectronAllocation](SignalY/ElectronAllocation.lean), [AtomicConfiguration](SignalY/AtomicConfiguration.lean), [GeneratedSequence](SignalY/GeneratedSequence.lean) |
+| Ordering and capacity | [CompleteOrder](SignalY/CompleteOrder.lean), [UnboundedCapacity](SignalY/UnboundedCapacity.lean) |
+| Conservation and interaction | [AtomicConservation](SignalY/AtomicConservation.lean), [AtomicInteraction](SignalY/AtomicInteraction.lean) |
+| Nuclear transitions | [NuclearTransition](SignalY/NuclearTransition.lean), [AtomicNuclearBridge](SignalY/AtomicNuclearBridge.lean) |
+| Quark charge and recovery | [QuarkCharge](SignalY/QuarkCharge.lean), [QuarkRecovery](SignalY/QuarkRecovery.lean) |
+| Atomic history | [AtomicHistory](SignalY/AtomicHistory.lean) |
+
+These modules operate on mathematical definitions of their respective domains.
+
+## 9. External mathematics
+
+[SignalYExternal.lean](SignalYExternal.lean) imports 20 modules. The library contains finite checks, mathematical constructions and relational connections.
+
+External source integration records the source declaration, revision, dependencies, carrier mapping, hypotheses and verification result.
 
 Reference corpus: [Lean 100 Theorems](https://leanprover-community.github.io/100.html).
 
-**Full comparative coverage: 0 / 100** at the recorded checkpoint.
+Recorded comparative coverage: 0/100. The independently formalized Cantor baseline and its injective transport passed locally; upstream execution remains unrecorded. Imported module count and comparative coverage are separate measures.
 
-An independently formalized Cantor baseline and its injective relational transport passed locally. The exact upstream implementation has not yet been executed.
+## 10. Continuity of development
 
-Each comparative entry requires upstream declaration and revision, baseline verification, meaningful relational representation, carrier hypotheses, transport verification and relevant negative controls. Baseline recreation is not an upstream proof check; neither alone constitutes a comparative pass.
+The working sequence is:
 
-The [external proof library](SignalYExternal/) contains 20 imported modules; this is not a count of full comparative passes.
+1. Bound the problem.
+2. Identify A, B and R.
+3. Trace the relationship backward to its generators.
+4. Apply the relevant carrier operations.
+5. Verify the resulting relationship.
+6. Record the observation, witness and ancestry.
+7. Reuse the verified relationship in subsequent work.
 
-## 05 / Source map
+Unresolved relationships remain available for further work. Incorrect conclusions are retired without erasing their observational ancestry.
+
+The Ledger maintains continuity of the research process. Compression of history retains recoverable relationships and provenance.
+
+## 11. Extension
+
+Related development directions:
+
+| Component | Function |
+|---|---|
+| Native Rust kernel | Execute carrier operations, relational movement and locked transitions |
+| Proof container | Ingest Lean sources, resolve dependencies and retain verification receipts |
+| Tracework workbench | Inspect nested carriers, witnesses, movement and recovery |
+| Ledger | Retain and exchange recoverable observations and ancestry |
+| Domain integration | Introduce additional structures through explicit carrier mappings and relationships |
+
+The Lean repository contains the mathematical layer. Rust execution, the proof container and Ledger integration are separate development work.
+
+## 12. Verification and source
+
+| Checkpoint | Result |
+|---|---|
+| Lean | 4.36.0 |
+| Published-source build | 213 jobs; exit code 0 |
+| Build environment | Native Windows |
+| Source comparison | Local and published mathematical sources match apart from line endings |
+| Central universal theorem | Axiom-free at recorded audit |
+| Application declarations | Dependencies reported through Lean axioms output |
+
+Build checkpoint: [040fa1f](https://github.com/birdiewildesings-web/1/commit/040fa1fa1846b5c068b59b635a6975985f27db29).
+
+~~~sh
+lake build
+lake env lean Audit.lean
+~~~
+
+The default build includes SignalY and SignalYExternal. Audit.lean is checked separately.
 
 | Path | Contents |
-| :--- | :--- |
-| [Audit.lean](Audit.lean) | Central theorem and applications |
-| [SignalY.lean](SignalY.lean) | Library entry point |
-| [SignalY/](SignalY/) | Active mathematical modules |
-| [archive/](archive/) | Historical consolidated source |
-| [index.html](index.html) · [lanes.json](lanes.json) | Research monitor |
-
-## 06 / What Signal Y does
-
-- **Representation:** investigates when a relation can be encoded in another carrier and recovered without false composites.
-- **Movement:** uses relational images, residuals and composition to connect forward execution with backward constraints.
-- **Alignment:** uses affine closure and projection to establish sufficient conditions at the generator level.
-- **Compression:** distinguishes recoverable relational information from information discarded by a representation.
-- **Domain modelling:** explores exact subsets, residue encodings, tetracode-related structures, periodic sequences and atomic configurations as mathematical carriers.
-- **Verification:** expresses claims as Lean declarations, with hypotheses, negative boundaries and explicit dependencies.
-
-## 07 / What Signal Y can become
-
-These are research and engineering objectives, not completed capabilities.
-
-| Direction | Intended outcome | Required evidence |
-| :--- | :--- | :--- |
-| Native Rust kernel | Execute Signal Y carrier operations and locked transitions directly | Correspondence tests against Lean definitions, then formal refinement where feasible |
-| Proof container | Ingest external Lean sources with pinned revisions, dependencies and verification receipts | Reproducible checking and explicit theorem-specific transport |
-| Relational research workbench | Inspect nested representations, move backward and forward, compare witnesses and recover prior states | Deterministic replay and provenance checks |
-| Continuity-preserving computation | Preserve specified invariants across representation changes, compression and state transitions | Stated invariants, counterexamples and verified preservation conditions |
-| Cross-domain mathematical research | Test whether the same relational machinery applies to additional algebraic, computational or physical models | Domain-specific mappings and proofs; empirical tests for physical claims |
-| Shared research infrastructure | Exchange proof bundles and recoverable observations without losing their ancestry | Stable schemas, independent verification and reproducible handoffs |
-
-The larger ambition is a common relational layer for mathematics and computation, where different representations can be connected without confusing equality, equivalence, approximation and loss. A universal physical theory is an open research ambition, not a theorem established by this repository.
-
-### Research workflow
-
-```mermaid
-flowchart TD
-    A["Bound the problem"] --> B["Identify A / B / R and carrier hypotheses"]
-    B --> C["Trace backward to generators"]
-    C --> D["Construct and execute candidate"]
-    D --> E["Check proof and negative boundaries"]
-    E --> F["Record witness and ancestry"]
-    F --> G["Reuse verified relationships"]
-    E -->|"Unresolved"| C
-```
-
-Native Rust and the Ledger are related local development efforts; they are not currently established as published components of this Lean repository.
-
-## Research boundary
-
-The established result concerns binary relational composition. Preservation of arbitrary algebraic, topological or physical structure is not implied. Atomic and other domain models are mathematical representations, not empirical physical validation. No novelty or priority claim is made.
+|---|---|
+| [SignalY.lean](SignalY.lean) | Core library imports |
+| [SignalY/](SignalY/) | Mathematical definitions and theorems |
+| [SignalYExternal.lean](SignalYExternal.lean) | External library imports |
+| [SignalYExternal/](SignalYExternal/) | External mathematical modules |
+| [Audit.lean](Audit.lean) | Relational transport and composition audit |
+| [lakefile.toml](lakefile.toml) | Build configuration |
+| [lean-toolchain](lean-toolchain) | Toolchain |
+| [archive/](archive/) | Historical source |
+| [index.html](index.html) | Research monitor |
 
 ---
 
-<div align="center">
-
-**SIGNAL Y** · Observation, relation, continuity.
-
-</div>
+**Signal Y — Observation · Relation · Movement · Continuity**
