@@ -108,12 +108,12 @@ Source: [ThreeLatticeSequence](SignalY/ThreeLatticeSequence.lean), [AffineLocked
 | Recorded checkpoint | Result |
 | :--- | :--- |
 | Lean toolchain | 4.36.0 |
-| Local clean build | 211 jobs completed (local sequence-build log) |
+| Local clean build | 213 jobs completed; exit code 0 |
 | Published audit | 24 theorem declarations |
 | Central theorem | Axiom-free |
 | Independent infinite-domain and collision tests | Axiom-free |
 
-These are previously recorded checkpoints, not live CI results. Some application proofs depend on standard Lean axioms.
+The 213-job build was independently executed on Windows from published source commit [`040fa1f`](https://github.com/birdiewildesings-web/1/commit/040fa1fa1846b5c068b59b635a6975985f27db29). Source comparison against the local synchronization commit found no differences apart from line endings. Other entries are previously recorded checkpoints, not live CI results. Some application proofs depend on standard Lean axioms.
 
 ```sh
 lake build
