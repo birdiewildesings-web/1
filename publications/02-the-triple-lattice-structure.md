@@ -365,6 +365,54 @@ The three lattices remain distinct.
 
 Their relationship is what is kept.
 
+## Formal mathematical development
+
+### Definition 1 (Carrier and closure)
+Let W_n = F_3^n, with third-point operation τ(a,b) = −a−b coordinatewise. A subset is closed if it contains τ(a,b) whenever it contains a and b. The empty set is allowed. Write H(S) for the intersection of all closed supersets of S.
+
+### Theorem 1 (Projection and closure)
+For the coordinate truncation π:W_(k+n)→W_n, π(H(S)) = H(π(S)).
+
+Proof. Truncation commutes with τ. Thus images and inverse images of closed sets are closed. The image π(H(S)) is a closed superset of π(S), yielding H(π(S))⊆π(H(S)). The inverse image of H(π(S)) is a closed superset of S, yielding the reverse inclusion. ∎
+
+Lean: [AffineProjection.hull_projection](../SignalY/AffineProjection.lean).
+
+### Theorem 2 (Three-stage correspondence)
+Let e_n be ternary encoding and C(S)={e_(k+n)(w) mod 3^n : w∈H(S)}. For p∈W_n, p∈π(H(S)) iff e_n(p)∈C(S) iff p∈H(π(S)).
+
+Proof. Encoding commutes with truncation modulo 3^n. Injectivity of e_n gives the reverse implication in the first equivalence; Theorem 1 gives the second. ∎
+
+Lean: [ThreeLatticeSequence.cycle](../SignalY/ThreeLatticeSequence.lean).
+
+### Proposition 3 (Failure of meet preservation)
+The distinct singleton carriers encoded by 0 and 3 in W_2 both project to 0 in W_1. Their intersection is empty, while the intersection of their images is nonempty. Hence the projection is not a lattice isomorphism. ∎
+
+Lean: [ProjectionBoundary.projection_not_meet](../SignalY/ProjectionBoundary.lean).
+
+### Theorem 4 (Locked transport)
+For injective f:A→X and g:B→Y, two relations R,T have equal transported predicates iff R=T.
+
+Proof. Evaluate the transported predicates at (f(a),g(b)). Injectivity recovers R(a,b) and T(a,b), respectively. Equality follows by extensionality. Conversely equality of R,T implies equality of their transports. ∎
+
+### Corollary 5 (Indexed identity)
+If successive relations R_i and R_(i+1) have equivalent transports under fixed injective encodings, then R_i=R_0 for every natural index i.
+
+Proof. Theorem 4 gives equality of each successive pair. Induction gives the result. ∎
+
+### Theorem 6 (Backward alignment)
+For closed Q⊆W_n, π(H(S))⊆Q iff every w∈S satisfies π(w)∈Q.
+
+Proof. By Theorem 1 the left side is H(π(S))⊆Q. Since Q is closed, minimality and extensivity of H give equivalence to π(S)⊆Q. ∎
+
+### Corollary 7 (Two-stage locked alignment)
+Let π_1,π_2 be compatible truncations and let a locked state retain root R_0 with carrier S. If Q is closed and π_2(π_1(S))⊆Q, then two advances retain R_0 and their final carrier lies in Q.
+
+Proof. The advance copies the relation and its identity witness. Applying Theorem 1 twice and idempotence of H identifies the final carrier with H(π_2(π_1(S))). Minimality gives containment in Q. ∎
+
+Lean references for Theorems 4–7: [ThreeLatticeSequence](../SignalY/ThreeLatticeSequence.lean), declarations locked_transition, locked_history, anchored_projection and affine_locked_repeat.
+
+The root invariant is explicit in the state type. These results do not establish autonomous locking, an indefinite nontrivial oscillation, or novelty of the underlying closure and transport lemmas. The integrated construction is the subject of the research claim.
+
 ## References
 
 [1] James. The Relational Universe: Signal Y. Preliminary research manuscript, November 2026.
