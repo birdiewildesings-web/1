@@ -413,6 +413,19 @@ Lean references for Theorems 4–7: [ThreeLatticeSequence](../SignalY/ThreeLatti
 
 The root invariant is explicit in the state type. These results do not establish autonomous locking, an indefinite nontrivial oscillation, or novelty of the underlying closure and transport lemmas. The integrated construction is the subject of the research claim.
 
+## Related work and scope of contribution
+
+The closure construction is an instance of generated subalgebra closure for the algebra with binary operation τ. Nation, Notes on Lattice Theory, §§2–3, treats this general construction, including the empty-set convention for signatures without constants. Burris and Sankappanavar, A Course in Universal Algebra (1981), Chapter II, §7, Theorem 7.3, establishes that coordinate projections of direct products are homomorphisms. Accordingly, the affine hull projection identity is not claimed as a new general theorem.
+
+The present construction specializes these established facts to ternary carriers and connects them with arithmetic residue encoding, exact image membership and an explicitly retained relational invariant. The formal contribution documented here is the machine-checked integration, including the failure-of-meet boundary and conditional backward alignment. The locked relation is retained independently of the carrier; no emergent coupling is proved.
+
+The distinction from existing algebraic constructions is not yet sufficient to establish mathematical novelty. In particular, comparison with inverse systems, relational algebra and affine geometries is outstanding. No priority claim is made.
+
+Additional references:
+- J. B. Nation, Notes on Lattice Theory, 2017 version, §§2–3. https://math.hawaii.edu/~jb/lattice2017.pdf
+- S. Burris and H. P. Sankappanavar, A Course in Universal Algebra, Graduate Texts in Mathematics 78, Springer, 1981, Chapter II, §7.
+- J. B. Nation, Closure operators and lattice extensions, Order 21 (2004), 43–48. https://doi.org/10.1007/s11083-004-5178-Y
+
 ## References
 
 [1] James. The Relational Universe: Signal Y. Preliminary research manuscript, November 2026.
