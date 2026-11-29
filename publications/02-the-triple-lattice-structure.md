@@ -179,7 +179,12 @@ The present construction specializes these established facts to ternary carriers
 
 The distinction from existing algebraic constructions is not yet sufficient to establish mathematical novelty. In particular, comparison with inverse systems, relational algebra and affine geometries is outstanding. No priority claim is made.
 
+### Tetracode comparison
+
+The observation map (a,b)↦(a,b,a+b,a+2b) is exactly the generator-matrix representation of the established ternary [4,2,3] tetracode, as documented in the Error Correction Zoo entry below. Its two-position recovery property is therefore classical coding theory. The Signal Y construction concerns preservation of these observations under retained carrier projection and their simultaneous verification with reconstruction and affine-stage correspondence, not discovery of the code itself.
+
 Additional references:
+- Error Correction Zoo, [4,2,3]₃ Tetracode, https://errorcorrectionzoo.org/c/tetracode (generator matrix and bibliography).
 - J. B. Nation, Notes on Lattice Theory, 2017 version, §§2–3. https://math.hawaii.edu/~jb/lattice2017.pdf
 - S. Burris and H. P. Sankappanavar, A Course in Universal Algebra, Graduate Texts in Mathematics 78, Springer, 1981, Chapter II, §7.
 
