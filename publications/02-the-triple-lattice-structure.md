@@ -432,6 +432,14 @@ Lean: [AffineLockedLattice](../SignalY/AffineLockedLattice.lean), stage_join and
 
 These statements characterize a join-preserving carrier transformation with an independently retained relational invariant. They do not prove a nontrivial coupling between the root relation and the carrier. Join preservation and repeated projection follow from established closure principles; the integrated formalization is documented without claiming these consequences as new mathematics.
 
+### Proposition 11 (Relational reconstruction through movement)
+
+Let M:X→Y and D:X→Z. A unique reconstruction map d:M[X]→Z satisfying d(M(x))=D(x) exists if and only if M(x)=M(y) implies D(x)=D(y) for all x,y∈X.
+
+Proof. Necessity follows by applying d to equal images. For sufficiency, assign d(u)=D(x) for any x with M(x)=u. The stated condition makes this assignment independent of the representative. Every u in M[X] has a representative, which also establishes uniqueness. ∎
+
+This standard factorization criterion identifies the precise additional obligation for carrier-derived locking: relational reconstruction must be constant on the fibers of the carrier movement. It does not require injectivity of the entire carrier projection. Establishing the criterion for the actual Signal Y affine and residue carriers, rather than assuming it, remains open. This proposition is a written mathematical argument and is not yet a checked Lean declaration.
+
 ## Related work and scope of contribution
 
 The closure construction is an instance of generated subalgebra closure for the algebra with binary operation τ. Nation, Notes on Lattice Theory, §§2–3, treats this general construction, including the empty-set convention for signatures without constants. Burris and Sankappanavar, A Course in Universal Algebra (1981), Chapter II, §7, Theorem 7.3, establishes that coordinate projections of direct products are homomorphisms. Accordingly, the affine hull projection identity is not claimed as a new general theorem.
