@@ -451,6 +451,15 @@ Take f=truncate 1 1 and let u=decode 2 0, v=decode 2 3. The verified projection 
 
 This extends the injective recovery condition to a restricted class of relations without assuming injectivity. It is a standard saturation argument, not a novelty claim. The written proof has not yet been checked in Lean. Whether the actual Signal Y admissible relations satisfy saturation remains to be established.
 
+### Proposition 13 (Affine saturation criterion)
+Let π:V→W be a linear projection over F_3, K=ker π, and S=a+U a nonempty affine subspace. Then π⁻¹(π(S))=a+(U+K). In particular S is saturated precisely when K⊆U.
+
+Proof. A vector x belongs to π⁻¹(π(S)) iff π(x)=π(a+u) for some u∈U, equivalently x−a−u∈K. This proves the formula. Equality with S holds precisely when U+K=U. ∎
+
+The empty carrier is separately saturated. Affine closure alone does not imply saturation: a singleton is affine closed but fails saturation whenever the projection has a nonzero kernel. This is consistent with ProjectionBoundary.distinct_children and shared_parent.
+
+This criterion concerns carrier membership, not arbitrary independently stored relations. To obtain relational locking from it, the relation must be defined through the relevant saturated carrier or a separately established fiber-constant reconstruction. This is a written derivation in standard affine algebra; it has not been checked in Lean.
+
 ## Related work and scope of contribution
 
 The closure construction is an instance of generated subalgebra closure for the algebra with binary operation τ. Nation, Notes on Lattice Theory, §§2–3, treats this general construction, including the empty-set convention for signatures without constants. Burris and Sankappanavar, A Course in Universal Algebra (1981), Chapter II, §7, Theorem 7.3, establishes that coordinate projections of direct products are homomorphisms. Accordingly, the affine hull projection identity is not claimed as a new general theorem.
