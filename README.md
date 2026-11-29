@@ -4,7 +4,7 @@
 
 **Relational mathematics · Representation · Movement · Continuity**
 
-[Architecture](ARCHITECTURE.md) · [Core library](SignalY/) · [External library](SignalYExternal/)
+[Papers](publications/) · [Architecture](ARCHITECTURE.md) · [Core library](SignalY/) · [External library](SignalYExternal/)
 
 </div>
 
@@ -62,6 +62,7 @@ Unresolved relationships remain available. Incorrect conclusions are retired wit
 
 | Path | Contents |
 | :--- | :--- |
+| [publications/](publications/) | Research papers and manuscripts |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Mathematical architecture, definitions, sequencing and verification |
 | [SignalY/](SignalY/) | Core mathematical definitions and theorems |
 | [SignalYExternal/](SignalYExternal/) | External mathematical modules |
