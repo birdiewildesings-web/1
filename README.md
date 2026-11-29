@@ -7,6 +7,8 @@
 **A formal research framework for recoverable relationships.**
 
 ![Lean](https://img.shields.io/badge/Lean-4.36.0-315C83?style=flat-square)
+![License: MIT](https://img.shields.io/badge/Code-MIT-blue?style=flat-square)
+![Paper: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-blue?style=flat-square)
 ![Research](https://img.shields.io/badge/Research-Active-B59A55?style=flat-square)
 ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square)
 
@@ -161,6 +163,10 @@ The recorded build applies to its source revision, not automatically to subseque
 | [publications/](publications/) | Research manuscripts and supporting sources |
 | [lakefile.toml](lakefile.toml) | Build configuration |
 | [archive/](archive/) | Historical source |
+
+## Licensing
+
+Software, formal proof source and technical documentation are licensed under the [MIT License](LICENSE). The research manuscript is separately licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [publication license notice](publications/README.md#license). Copyright © 2026 James.
 
 ## Research review
 
