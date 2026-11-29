@@ -460,6 +460,20 @@ The empty carrier is separately saturated. Affine closure alone does not imply s
 
 This criterion concerns carrier membership, not arbitrary independently stored relations. To obtain relational locking from it, the relation must be defined through the relevant saturated carrier or a separately established fiber-constant reconstruction. This is a written derivation in standard affine algebra; it has not been checked in Lean.
 
+### Proposition 14 (Retained carrier and tetracode observations)
+For w∈W_(k+n), write p=π(w) and q=floor(e_(k+n)(w)/3^n). Then w=decode_(k+n)(e_n(p)+3^n q). Consequently the map w↦(p,q) is injective. For any two retained coordinate indices i,j, the tetracode observation T(p_i,p_j) equals the corresponding observation on w. Any two distinct positions of T determine the originating coordinate pair.
+
+Proof. The quotient-remainder identity and exact decoding give the reconstruction formula. Equal parent and remainder therefore imply equal words. The observation equality is tetra_parent. For the final assertion the four coefficient rows (1,0),(0,1),(1,1),(1,2) are pairwise linearly independent over F_3, so any two observations determine the pair. ∎
+
+Formal components: [Continuity](../SignalY/Continuity.lean), reconstruct_child and retained_identity; [Tetracode](../SignalY/Tetracode.lean), tetra_parent and tetra_two_positions.
+
+### Corollary 15 (Relational recovery after retained projection)
+For endpoint carriers equipped with the parent-remainder representation of Proposition 14, transport of any binary relation admits exact recovery at represented endpoints.
+
+Proof. Proposition 14 establishes injectivity of both endpoint representations. Apply the relational recovery theorem. ∎
+
+The affine-first stage correspondence remains valid for the projected hull. Exact reconstruction concerns individual retained words; recovering the original generator set from its hull alone is not established. The combined propositions are written deductions from existing Lean declarations, not newly compiler-checked declarations. Neither tetracode redundancy nor quotient retention alone establishes storage savings.
+
 ## Related work and scope of contribution
 
 The closure construction is an instance of generated subalgebra closure for the algebra with binary operation τ. Nation, Notes on Lattice Theory, §§2–3, treats this general construction, including the empty-set convention for signatures without constants. Burris and Sankappanavar, A Course in Universal Algebra (1981), Chapter II, §7, Theorem 7.3, establishes that coordinate projections of direct products are homomorphisms. Accordingly, the affine hull projection identity is not claimed as a new general theorem.
