@@ -16,9 +16,19 @@ For maps f:A→X and g:B→Y, define L(R)(x,y) iff there exist a,b with R(a,b), 
 Proof. The forward implication follows by injectivity of both maps on the existential witnesses. The reverse implication uses a,b as witnesses. See [Audit.lean](../Audit.lean).
 
 ## 3. Movement and composition
-**Theorem 2 (Universal composition).** For a common encoding f:A→X, preservation and reflection of composition for all binary relations at represented endpoints is equivalent to injectivity of f.
+**Theorem 2 (Composition through a faithful intermediate representation).** Let R:A×B→Prop and S:B×C→Prop, with maps f:A→X, g:B→Y and h:C→Z. If g is injective, then for all x∈X and z∈Z,
+
+L_(f,h)(S∘R)(x,z) iff there exists y∈Y with L_(f,g)(R)(x,y) and L_(g,h)(S)(y,z).
+
+Proof. An originating compositional witness b supplies the intermediate image g(b). Conversely, witnesses b and b' for the two transported relations have g(b)=g(b'); injectivity gives b=b', yielding an originating compositional witness. No injectivity of f or h is required for this image-level equality. See SignalY.Audit.composition.
+
+**Theorem 3 (Universal composition).** For a common encoding f:A→X, preservation and reflection of composition for all binary relations at represented endpoints is equivalent to injectivity of f.
 
 Proof. Injectivity identifies the intermediate witnesses and recovers the endpoints. Conversely, if f(a)=f(b), the transported singleton diagonal relations at a and b compose. Reflection forces a=b. See Audit.universal.
+
+### Boundary and domain independence
+
+For a constant encoding from Bool to Unit, distinct singleton diagonal relations acquire a common transported intermediate witness despite having no originating composition. The declaration IndependentTest.collision_rejected formally rejects universal composition for this encoding. Conversely, IndependentTest.infinite_domain establishes the universal composition instance on the infinite type of Boolean-valued sequences using the injective Option.some representation. The foundational theorem is not restricted to finite carriers.
 
 ## 4. Triple-lattice architecture
 The affine lattice supplies closure; the exact subset lattice supplies membership; the residue-cylinder lattice supplies nested representation. For the defined ternary projection π, π(Hull(S))=Hull(π(S)). The exact projected image and encoded residue stage have equivalent membership. The detailed construction is developed in [Paper II](02-the-triple-lattice-structure.md).
@@ -34,6 +44,12 @@ Tegmark's mathematical universe hypothesis provides a contrasting philosophical 
 ## 7. Research program
 The next mathematical questions concern the scope of the triple-lattice correspondence, conditions for repeated locked movement, and reconstruction of historical states. Novelty relative to existing relational algebra and lattice theory requires independent literature comparison.
 
+## 8. Formal verification and reproducibility
+
+The public [Audit.lean](../Audit.lean) source (blob 5af922faca940e2a448dc7c59ddb4e83c0a46b1a) was rechecked against the local Signal Y library using native Windows Lean 4.36.0, exit code 0. The declarations recovery, composition, audit, universal, infinite_domain and collision_rejected report no axiom dependencies. Application declarations report standard Lean axioms propext, Quot.sound and, for specified applications, Classical.choice. No sorryAx was reported in the successful audit.
+
+Run lake build followed by lake env lean Audit.lean from a repository checkout. Independent clean-build reproduction of the current public revision remains outstanding. The atomic and element instances concern formal carrier models, not experimental validation of physical laws.
+
 ## References
 - Tegmark, M. (2008). The Mathematical Universe. Foundations of Physics 38, 101–150. doi:10.1007/s10701-007-9186-9.
 - Birkhoff, G. (1948). Lattice Theory, second edition.
@@ -41,4 +57,4 @@ The next mathematical questions concern the scope of the triple-lattice correspo
 - [Signal Y architecture](../ARCHITECTURE.md).
 - [Formal audit](../Audit.lean).
 
-Status: revised foundational research manuscript; source theorems inspected, compiler not rerun; no claim of empirical validation or established novelty.
+Status: revised foundational research manuscript; public audit source successfully rechecked against the local library; no claim of empirical validation or established novelty.
