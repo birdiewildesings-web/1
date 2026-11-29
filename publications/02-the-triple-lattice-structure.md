@@ -184,9 +184,9 @@ The distinction from existing algebraic constructions is not yet sufficient to e
 The observation map (a,b)↦(a,b,a+b,a+2b) is exactly the generator-matrix representation of the established ternary [4,2,3] tetracode, as documented in the Error Correction Zoo entry below. Its two-position recovery property is therefore classical coding theory. The Signal Y construction concerns preservation of these observations under retained carrier projection and their simultaneous verification with reconstruction and affine-stage correspondence, not discovery of the code itself.
 
 Additional references:
-- Error Correction Zoo, [4,2,3]₃ Tetracode, https://errorcorrectionzoo.org/c/tetracode (generator matrix and bibliography).
+- Albert, V. V. and Faist, P. (eds.), Error Correction Zoo, [4,2,3]₃ Tetracode (2026), https://errorcorrectionzoo.org/c/tetracode. Equation (1), generator matrix. The entry identifies classical lattice connections and cites Conway and Sloane, Sphere Packings, Lattices and Groups (1999), Chapter 7, p. 200 and Chapter 16, p. 408. These lattice connections are literature context, not verified Signal Y extensions.
 - J. B. Nation, Notes on Lattice Theory, 2017 version, §§2–3. https://math.hawaii.edu/~jb/lattice2017.pdf
-- S. Burris and H. P. Sankappanavar, A Course in Universal Algebra, Graduate Texts in Mathematics 78, Springer, 1981, Chapter II, §7.
+- S. Burris and H. P. Sankappanavar, A Course in Universal Algebra, Graduate Texts in Mathematics 78, Springer, 1981, Chapter II, §7, Theorem 7.3. https://link.springer.com/book/9781461381327 (the theorem was checked in the Millennium Edition).
 
 ## 6. Conclusions
 
