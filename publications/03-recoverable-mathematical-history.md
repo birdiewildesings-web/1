@@ -48,7 +48,7 @@ For every natural index j, P_j=(a+b)^j and Q_j=(a-b)^j. Hence D_j=(a+b)^j−(a-b
 
 Proof. At zero both powers equal one. The successor follows from the recursive definitions and the successor law for integer powers. Subtraction establishes the third role. ∎
 
-The local Signal Y proof container implements this recurrence as SignedCarrier.replayRoles and connects it to the originating copies construction through role_transition, replay_history and replay_third. The originating integer pair and index determine all three roles, including every earlier indexed state by replay at the earlier index. The index and originating pair are retained, not inferred from the final roles.
+The local Signal Y proof container implements this recurrence as SignedCarrier.replayRoles and connects it to the originating copies construction through role_transition, replay_history and replay_third. The originating integer pair and index determine all three roles, including every earlier indexed state by replay at the earlier index. The index and originating pair are retained, not inferred from the final roles. For example, originating pairs (1,0) and (−1,0) produce identical roles (1,1,0) at index 2, but different roles at index 1. Thus final-role equality does not imply originating-pair or history equality.
 
 ### Theorem 5 (Signed representation)
 
@@ -56,13 +56,13 @@ Define zig(z)=2|z|−1 for negative z and 2|z| otherwise. The negative branch pr
 
 ### Corollary 6 (Pair identity from total and balance)
 
-If integer pairs (x,y) and (u,v) have equal encoded totals and balances, then x+y=u+v and x−y=u−v by injectivity. Adding and subtracting these equalities yields x=u and y=v. The local declaration pair_recover establishes this property.
+If integer pairs (x,y) and (u,v) have equal encoded totals and balances, then x+y=u+v and x−y=u−v by injectivity. Adding and subtracting these equalities yields x=u and y=v. The declaration pair_recover establishes this property for the totals and balances of the pairs themselves, not for their arbitrary powered descendants.
 
 ### Scope of the arithmetic contract
 
 The replay roles are derived from the original copies construction, not arbitrary independently varying histories. The source also contains triple_move, role_locked, role_destination and role_transition, connecting indexed role values to the triple-lattice carrier. The locked state explicitly retains its role relation; truncation alone does not recover arbitrary discarded information.
 
-Source inspected: local signal-y-rust/proof-container/generated/signed-history.lean, importing SignalYExternal.Proof008. The source was retrieved from the Windows workspace. The local bundle was independently checked with native Windows Lean 4.36.0, exit code 0, with 19 axiom reports and one unused-hypothesis warning. The public Proof008 dependency matches the local source after newline and trailing-whitespace normalization. The checked source is published as [SignedHistory.lean](SignedHistory.lean), commit 5d1fddabde437e8c147a0c4e6714597ccebf93f4. The replay theorems report propext and Quot.sound; the full bundle also uses Classical.choice. From a built checkout with Proof008 available, run `lake env lean publications/SignedHistory.lean`. A clean public-revision build remains outstanding. The mathematical arguments above are supplied separately. No Rust implementation correctness or measured compression ratio is claimed.
+Source inspected: local signal-y-rust/proof-container/generated/signed-history.lean, importing SignalYExternal.Proof008. The source was retrieved from the Windows workspace. The local bundle was independently checked with native Windows Lean 4.36.0, exit code 0, with 20 axiom reports and one unused-hypothesis warning. The public Proof008 dependency matches the local source after newline and trailing-whitespace normalization. The checked source is published as [SignedHistory.lean](SignedHistory.lean), commit 5d1fddabde437e8c147a0c4e6714597ccebf93f4. The replay theorems report propext and Quot.sound; the full bundle also uses Classical.choice. From a built checkout with Proof008 available, run `lake env lean publications/SignedHistory.lean`. A clean public-revision build remains outstanding. The mathematical arguments above are supplied separately. No Rust implementation correctness or measured compression ratio is claimed.
 
 ## 6. Locked referent and ancestry
 Root identity and carrier recovery are separate obligations. A locked relation can remain unchanged while projection loses carrier distinctions. A history representation must specify whether it recovers values, relations, intermediate states or provenance. The Ledger is an implementation direction, not a theorem of complete historical recovery.
@@ -71,6 +71,9 @@ Root identity and carrier recovery are separate obligations. A locked relation c
 Exact encoding supplies injectivity; injectivity supplies relational recovery; composition replay preserves the specified intermediate relationship. Historical reconstruction requires additional information about the generating process. Storage efficiency and executable correctness require separate evidence.
 
 ## References
+- [Paper I](01-the-relational-universe.md)
+- [Proof008](../SignalYExternal/Proof008.lean)
+- [SignedHistory](SignedHistory.lean)
 - [CompressedTransport](../SignalY/CompressedTransport.lean)
 - [RelationReplay](../SignalY/RelationReplay.lean)
 - [CompositionReplay](../SignalY/CompositionReplay.lean)
