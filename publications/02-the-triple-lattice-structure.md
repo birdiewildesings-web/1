@@ -17,7 +17,7 @@ A locked referent distinguishes the continuity of a relationship from the moveme
 
 The resulting architecture provides a mathematical foundation for investigating repeated relational movement without requiring the three lattices to collapse into a single representation.
 
-## I. Introduction
+## 1. Introduction
 
 A mathematical relationship may participate in multiple representations without those representations being identical.
 
@@ -33,7 +33,30 @@ A and B retain their distinction. R establishes their connection.
 
 The triple-lattice architecture investigates how this connection may remain identifiable while its surrounding mathematical representation changes.
 
-## II. The Three Lattices
+## 2. Relational foundations
+
+### Relational transport
+
+For maps f:A→X and g:B→Y, define L(f,g)(R)(x,y) iff there exist a,b with R(a,b), f(a)=x and g(b)=y. Every originating witness transports, but reflection requires additional conditions.
+
+### Recovery
+
+Under injective endpoint maps, L(f,g)(R)(f(a),g(b)) iff R(a,b). Injectivity identifies the originating witnesses. See recovery and recover_relation.
+
+### Composition
+
+For R:A×B→Prop and S:B×C→Prop, composition is existential quantification over a common intermediate witness. Transport commutes with composition when the intermediate encoding is injective. See composition and audit.
+
+### Universal composition condition
+
+The theorem SignalY.Audit.universal establishes that f:A→X is injective iff for all binary relations R,S on A and endpoints a,c, transported composition at f(a),f(c) is equivalent to originating composition at a,c.
+
+Necessity follows by considering singleton diagonal relations at a and b with f(a)=f(b). Their transported composition exists; reflection forces a=b. Sufficiency follows from composition and endpoint recovery. The theorem applies to arbitrary types, not merely finite carriers.
+
+
+
+
+## 3. The Three Lattices
 
 ### A. The affine lattice
 
@@ -79,7 +102,7 @@ The residue-cylinder architecture permits relationships to be examined across su
 
 Its mathematical connection to the exact subset and affine lattices is established through membership equivalences.
 
-## III. Affine-First Sequencing
+## 4. Affine-First Sequencing
 
 The sequencing architecture begins with a generating predicate S.
 
@@ -101,7 +124,7 @@ The result is not asserted for arbitrary mathematical mappings. It concerns the 
 
 The affine lattice supplies the alignment condition through which the exact and residue representations are connected.
 
-## IV. The Three-Lattice Equivalence
+## 5. The Three-Lattice Equivalence
 
 Let S be a predicate on Wₖ₊ₙ and let p belong to Wₙ.
 
@@ -131,7 +154,7 @@ The three lattices therefore remain mathematically distinct while sharing a conn
 
 Their connection does not require their internal operations to become identical.
 
-## V. The Locked Referent
+## 6. The Locked Referent
 
 Movement between mathematical representations introduces the possibility that an originating relationship becomes indistinguishable from a subsequently constructed relationship.
 
@@ -171,7 +194,7 @@ The alignment of the transformed carrier.
 
 Both are necessary to describe the locked movement architecture.
 
-## VI. Repeated Relational Movement
+## 7. Repeated Relational Movement
 
 A single correspondence between mathematical representations does not establish continuity through subsequent movement.
 
@@ -229,7 +252,7 @@ This establishes conditional preservation of relational identity throughout an i
 
 It does not require the surrounding carrier to remain stationary.
 
-## VII. Backward Alignment
+## 8. Backward Alignment
 
 A target structure may be investigated backward through the operations necessary for its construction.
 
@@ -251,7 +274,7 @@ The theorem `affine_locked_repeat` establishes root identity and target containm
 
 The resulting construction connects backward investigation, affine closure, residue movement and locked relational identity.
 
-## VIII. Preservation and Recovery
+## 9. Preservation and Recovery
 
 The triple-lattice architecture distinguishes preservation from recovery.
 
@@ -271,7 +294,12 @@ The locked referent preserves the identity of the recorded relation. It does not
 
 This distinction establishes a mathematical boundary between continuity, representation and ancestry.
 
-## IX. Formal Verification
+### Additional formal connections
+
+The theorem `stage_join` in [AffineLockedLattice.lean](../SignalY/AffineLockedLattice.lean) identifies residue-stage membership of the union of generators with the affine join of their projected images. The theorem `locked_exact_affine` establishes root identity together with equivalence of exact-stage, advanced-carrier and projected affine-hull membership. These are conjunctions of verified properties, not evidence of autonomous physical locking. Positive-width advances reduce carrier width; indefinite nontrivial oscillation is not established.
+
+
+## 10. Formal Verification
 
 The principal constructions of the triple-lattice architecture are represented in the Signal Y Lean library.
 
@@ -297,7 +325,7 @@ Their combination does not establish unrestricted equivalence between arbitrary 
 
 The mathematical scope of each construction is determined by its definitions, carrier conditions and proof obligations.
 
-## X. Extension to Other Mathematical Structures
+## 11. Extension to Other Mathematical Structures
 
 The triple-lattice architecture provides a method for investigating additional mathematical domains through explicit structural correspondence.
 
@@ -315,7 +343,7 @@ Unresolved differences remain available for investigation.
 
 An unsuccessful correspondence establishes a boundary of the attempted construction rather than grounds for discarding its ancestry.
 
-## XI. Conclusions
+## 12. Conclusions
 
 The triple-lattice architecture establishes a connected mathematical sequence between affine closure, exact subset membership and residue-cylinder representation.
 
@@ -336,84 +364,6 @@ The resulting architecture permits movement without requiring the originating re
 The three lattices remain distinct.
 
 Their relationship is what is kept.
-
-## XI-A. Relational transport and universal composition
-
-## II. Relational transport
-
-For maps f:A→X and g:B→Y, define L(f,g)(R)(x,y) iff there exist a,b with R(a,b), f(a)=x and g(b)=y. Every originating witness transports, but reflection requires additional conditions.
-
-## III. Recovery
-
-Under injective endpoint maps, L(f,g)(R)(f(a),g(b)) iff R(a,b). Injectivity identifies the originating witnesses. See recovery and recover_relation.
-
-## IV. Composition
-
-For R:A×B→Prop and S:B×C→Prop, composition is existential quantification over a common intermediate witness. Transport commutes with composition when the intermediate encoding is injective. See composition and audit.
-
-## V. Universal composition condition
-
-The theorem SignalY.Audit.universal establishes that f:A→X is injective iff for all binary relations R,S on A and endpoints a,c, transported composition at f(a),f(c) is equivalent to originating composition at a,c.
-
-Necessity follows by considering singleton diagonal relations at a and b with f(a)=f(b). Their transported composition exists; reflection forces a=b. Sufficiency follows from composition and endpoint recovery. The theorem applies to arbitrary types, not merely finite carriers.
-
-
-
-## XI-B. Locked identity and repeated movement
-
-
-
-Let f and g be injective representations of the originating domains.
-
-Let R and T be two relations between those domains.
-
-The theorem `locked_transition` establishes that equivalence of their transported representations is equivalent to equality of their originating relations.
-
-Formally,
-
-[∀x,y : Transport(f,g,R)(x,y) ⇔ Transport(f,g,T)(x,y)]
-
-⇔ R = T.
-
-Injectivity ensures that distinguishable originating elements remain distinguishable within their representations.
-
-Consequently, equality of the transported relationships can be traced backward to equality of their originating relationships.
-
-This provides a complementary form of relational locking.
-
-Rather than retaining identity solely through a state definition, identity is established through the mathematical conditions of relational transport.
-
-## VI. Continuity Across an Indexed History
-
-Consider a sequence of relations
-
-R₀, R₁, R₂, …
-
-indexed by natural numbers.
-
-Suppose every successive pair satisfies the transported equivalence condition under the specified injective endpoint representations.
-
-The declaration `locked_history` establishes
-
-Rᵢ = R₀
-
-for every natural-number index i.
-
-The proof proceeds by induction.
-
-The originating relation is retained through each successive equivalence.
-
-This result is not restricted to a predetermined finite number of transitions.
-
-Its applicability depends upon the stated equivalence condition holding at every transition.
-
-The history remains relationally continuous under these conditions.
-
-
-
-## XI-C. Additional formal connections
-
-The theorem `stage_join` in [AffineLockedLattice.lean](../SignalY/AffineLockedLattice.lean) identifies residue-stage membership of the union of generators with the affine join of their projected images. The theorem `locked_exact_affine` establishes root identity together with equivalence of exact-stage, advanced-carrier and projected affine-hull membership. These are conjunctions of verified properties, not evidence of autonomous physical locking. Positive-width advances reduce carrier width; indefinite nontrivial oscillation is not established.
 
 ## References
 
