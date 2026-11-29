@@ -1,13 +1,9 @@
-# Signal Y — Research Publications
+# Signal Y — Research publication
 
-Observation · Relation · Movement · Continuity
+**[The Relational Universe — Signal Y (PDF)](SignalY.pdf)**
 
-| Paper | Subject |
-|---|---|
-| [I — The Relational Universe](01-the-relational-universe.md) | Foundational hypothesis and relational mathematics |
-| [II — The Triple-Lattice Structure](02-the-triple-lattice-structure.md) | Affine alignment, exact membership, residue representation, locked referent and continuity |
-| [III — Recoverable Mathematical History](03-recoverable-mathematical-history.md) | Exact representation, relational replay and reconstruction |
+*Active research manuscript · Work in progress · Continuously updated*
 
-These are preliminary research manuscripts. Formal definitions and proofs are maintained in [SignalY](../SignalY/) and [Audit.lean](../Audit.lean). Implementation architecture is documented separately in [ARCHITECTURE.md](../ARCHITECTURE.md).
+Current published version: **9.41**. This preliminary manuscript is updated as mathematical proofs, lattice integrations and formal verification progress. It remains subject to revision.
 
-Superseded manuscripts remain recoverable through Git history. Formal verification does not independently establish mathematical novelty or physical applicability.
+Formal definitions and proofs are maintained in [SignalY](../SignalY/) and [Audit.lean](../Audit.lean). Supporting Lean sources remain in this directory. Superseded manuscripts remain recoverable through Git history.

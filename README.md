@@ -98,15 +98,15 @@ $$
 \operatorname{unpack}(\operatorname{pack}(z))=z.
 $$
 
-## 04 — Research publications
+## 04 — Research publication
 
-| Paper | Subject |
-| :---: | --- |
-| I | [The Relational Universe](publications/01-the-relational-universe.md) |
-| II | [The Triple-Lattice Structure](publications/02-the-triple-lattice-structure.md) |
-| III | [Recoverable Mathematical History](publications/03-recoverable-mathematical-history.md) |
+**[The Relational Universe — Signal Y (PDF)](publications/SignalY.pdf)**
 
-The [publication index](publications/README.md) identifies the current research manuscripts. These are preliminary papers; formal verification does not independently establish novelty or physical applicability.
+*Active research manuscript · Work in progress · Continuously updated*
+
+Current published version: **9.41**. The manuscript is updated as mathematical proofs, lattice integrations and formal verification progress. It remains preliminary and subject to revision.
+
+[Publication index](publications/README.md) · [Supporting formal sources](publications/)
 
 ## 05 — System layers
 
