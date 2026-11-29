@@ -440,6 +440,17 @@ Proof. Necessity follows by applying d to equal images. For sufficiency, assign 
 
 This standard factorization criterion identifies the precise additional obligation for carrier-derived locking: relational reconstruction must be constant on the fibers of the carrier movement. It does not require injectivity of the entire carrier projection. Establishing the criterion for the actual Signal Y affine and residue carriers, rather than assuming it, remains open. This proposition is a written mathematical argument and is not yet a checked Lean declaration.
 
+### Proposition 12 (Exact recovery on saturated relations)
+
+Let f:A→X and g:B→Y. Define L(R)(x,y) iff there exist a,b with R(a,b), f(a)=x and g(b)=y. Then L(R)(f(a),g(b)) iff R(a,b) for all a,b precisely when R is constant on the fibers of the product map (f,g).
+
+Proof. If R is fiber-constant, any witnesses for L(R)(f(a),g(b)) imply R(a,b); the converse uses a,b themselves. Conversely, if exact recovery holds, pairs with equal images have identical lifted membership and therefore identical original membership. ∎
+
+### Example (Residue collision)
+Take f=truncate 1 1 and let u=decode 2 0, v=decode 2 3. The verified projection boundary gives u≠v and f(u)=f(v). With a singleton second domain, the predicates selecting u and v respectively have identical transported images but are distinct. Thus unrestricted relational recovery from this residue projection is impossible. Fiber-constant predicates, by contrast, are recoverable by Proposition 12.
+
+This extends the injective recovery condition to a restricted class of relations without assuming injectivity. It is a standard saturation argument, not a novelty claim. The written proof has not yet been checked in Lean. Whether the actual Signal Y admissible relations satisfy saturation remains to be established.
+
 ## Related work and scope of contribution
 
 The closure construction is an instance of generated subalgebra closure for the algebra with binary operation τ. Nation, Notes on Lattice Theory, §§2–3, treats this general construction, including the empty-set convention for signatures without constants. Burris and Sankappanavar, A Course in Universal Algebra (1981), Chapter II, §7, Theorem 7.3, establishes that coordinate projections of direct products are homomorphisms. Accordingly, the affine hull projection identity is not claimed as a new general theorem.
