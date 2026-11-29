@@ -282,7 +282,7 @@ A projected relationship may remain valid even when the originating representati
 
 Consider a projection that removes one coordinate from a ternary word.
 
-The words (0,0) and (1,0) may both project to the same one-coordinate word.
+The words encoded by 0 and 3 both project to the same one-coordinate word (0).
 
 Their projected membership is preserved, but their original distinction is not recoverable from that projection alone.
 
@@ -307,6 +307,7 @@ The relevant declarations include:
 
 | Declaration | Mathematical property |
 |---|---|
+| [`journal_full_binding`](JournalBinding.lean) | Simultaneous reconstruction, affine-stage correspondence and tetracode preservation |
 | `cycle` | Three-stage membership equivalence |
 | `cycle_closed` | Affine closure of the resulting carrier |
 | `cycle_repeat` | Composition of successive stages |
@@ -342,28 +343,6 @@ It is to determine whether their relevant relationships can participate in the e
 Unresolved differences remain available for investigation.
 
 An unsuccessful correspondence establishes a boundary of the attempted construction rather than grounds for discarding its ancestry.
-
-## 12. Conclusions
-
-The triple-lattice architecture establishes a connected mathematical sequence between affine closure, exact subset membership and residue-cylinder representation.
-
-The affine lattice supplies the initial alignment structure.
-
-The exact subset lattice establishes distinguishable membership.
-
-The residue-cylinder lattice supplies a nested representation through which compatible carrier movement can be examined.
-
-Their connection is established through explicit mathematical equivalences rather than assumed structural identity.
-
-A locked referent distinguishes the movement of a carrier from the continuity of its originating relationship.
-
-Backward alignment and repeated composition provide complementary mechanisms for examining the conditions under which this relationship remains identifiable.
-
-The resulting architecture permits movement without requiring the originating relationship to move with its representation.
-
-The three lattices remain distinct.
-
-Their relationship is what is kept.
 
 ## Formal mathematical development
 
@@ -472,7 +451,11 @@ For endpoint carriers equipped with the parent-remainder representation of Propo
 
 Proof. Proposition 14 establishes injectivity of both endpoint representations. Apply the relational recovery theorem. ∎
 
-The affine-first stage correspondence remains valid for the projected hull. Exact reconstruction concerns individual retained words; recovering the original generator set from its hull alone is not established. The combined propositions are written deductions from existing Lean declarations, not newly compiler-checked declarations. Neither tetracode redundancy nor quotient retention alone establishes storage savings.
+The affine-first stage correspondence remains valid for the projected hull. Exact reconstruction concerns individual retained words; recovering the original generator set from its hull alone is not established. The reconstruction formula, exact-stage equivalence with the projected hull, and preservation of tetracode observations have also been checked simultaneously in [`journal_full_binding`](JournalBinding.lean). Proposition 14's injectivity and two-position recovery use the separately existing declarations; Corollary 15 remains a written deduction. Neither tetracode redundancy nor quotient retention alone establishes storage savings.
+
+### Reproducibility
+
+The combined declaration was checked on native Windows Lean 4.36.0 (compiler commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), with exit code 0 and reported axioms `propext`, `Classical.choice`, `Quot.sound`. The checked source was published in repository commit `f86d9b5cbde851464b7cd7dd961d6f6f17722fb2`. From a built checkout, run `lake env lean publications/JournalBinding.lean`. The local workspace lacked Git metadata; a clean build at the public revision has not yet been independently reproduced.
 
 ## Related work and scope of contribution
 
@@ -485,7 +468,28 @@ The distinction from existing algebraic constructions is not yet sufficient to e
 Additional references:
 - J. B. Nation, Notes on Lattice Theory, 2017 version, §§2–3. https://math.hawaii.edu/~jb/lattice2017.pdf
 - S. Burris and H. P. Sankappanavar, A Course in Universal Algebra, Graduate Texts in Mathematics 78, Springer, 1981, Chapter II, §7.
-- J. B. Nation, Closure operators and lattice extensions, Order 21 (2004), 43–48. https://doi.org/10.1007/s11083-004-5178-Y
+
+## Conclusions
+
+The triple-lattice architecture establishes a connected mathematical sequence between affine closure, exact subset membership and residue-cylinder representation.
+
+The affine lattice supplies the initial alignment structure.
+
+The exact subset lattice establishes distinguishable membership.
+
+The residue-cylinder lattice supplies a nested representation through which compatible carrier movement can be examined.
+
+Their connection is established through explicit mathematical equivalences rather than assumed structural identity.
+
+A locked referent distinguishes the movement of a carrier from the continuity of its originating relationship.
+
+Backward alignment and repeated composition provide complementary mechanisms for examining the conditions under which this relationship remains identifiable.
+
+The resulting architecture permits movement without requiring the originating relationship to move with its representation.
+
+The three lattices remain distinct.
+
+Their relationship is what is kept.
 
 ## References
 
