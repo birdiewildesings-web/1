@@ -36,6 +36,10 @@ For a fixed transition F and initial state s, define H(s,0)=s and H(s,n+1)=F(H(s
 
 For a pair of primary integer roles and a third role defined by a function G, the intended reconstruction is (a_n,b_n)=F^n(a_0,b_0), c_n=G(a_n,b_n). The following specialization supplies a specific transition and mathematical proof. External inputs must also be retained if they affect transitions.
 
+### Originating paired operation
+
+Define (a,b)⋆(c,d)=(ac+bd,ad+bc), with identity (1,0). Total T(a,b)=a+b and balance B(a,b)=a−b are multiplicative under ⋆, by direct expansion. Thus the two channels of the j-fold product are (a+b)^j and (a−b)^j. This is the standard diagonalization of the paired multiplication, not a claim of a new algebraic identity. See [Proof008](../SignalYExternal/Proof008.lean), total and balance.
+
 ### Theorem 4 (Arithmetic replay)
 
 Fix an originating pair (a,b) of integers. Define P_0=Q_0=1, P_(j+1)=P_j(a+b), Q_(j+1)=Q_j(a-b). Define D_j=P_j−Q_j.
@@ -58,7 +62,7 @@ If integer pairs (x,y) and (u,v) have equal encoded totals and balances, then x+
 
 The replay roles are derived from the original copies construction, not arbitrary independently varying histories. The source also contains triple_move, role_locked, role_destination and role_transition, connecting indexed role values to the triple-lattice carrier. The locked state explicitly retains its role relation; truncation alone does not recover arbitrary discarded information.
 
-Source inspected: local signal-y-rust/proof-container/generated/signed-history.lean, importing SignalYExternal.Proof008. The source was retrieved from the Windows workspace. The external dependency and compiler receipt have not yet been independently audited for this manuscript, and the declarations are not yet published as a reproducible proof bundle. The mathematical arguments above are supplied separately. No Rust implementation correctness or measured compression ratio is claimed.
+Source inspected: local signal-y-rust/proof-container/generated/signed-history.lean, importing SignalYExternal.Proof008. The source was retrieved from the Windows workspace. The local bundle was independently checked with native Windows Lean 4.36.0, exit code 0, with 19 axiom reports and one unused-hypothesis warning. The public Proof008 dependency matches the local source after newline and trailing-whitespace normalization. The checked source is published as [SignedHistory.lean](SignedHistory.lean), commit 5d1fddabde437e8c147a0c4e6714597ccebf93f4. The replay theorems report propext and Quot.sound; the full bundle also uses Classical.choice. From a built checkout with Proof008 available, run `lake env lean publications/SignedHistory.lean`. A clean public-revision build remains outstanding. The mathematical arguments above are supplied separately. No Rust implementation correctness or measured compression ratio is claimed.
 
 ## 6. Locked referent and ancestry
 Root identity and carrier recovery are separate obligations. A locked relation can remain unchanged while projection loses carrier distinctions. A history representation must specify whether it recovers values, relations, intermediate states or provenance. The Ledger is an implementation direction, not a theorem of complete historical recovery.
@@ -73,4 +77,4 @@ Exact encoding supplies injectivity; injectivity supplies relational recovery; c
 - [TelescopingBundle](../SignalY/TelescopingBundle.lean)
 - [Paper II](02-the-triple-lattice-structure.md)
 
-Status: preliminary mathematical manuscript. The local arithmetic replay source has been inspected; independent compiler reproduction and public dependency publication remain outstanding.
+Status: preliminary mathematical manuscript. The local arithmetic replay source has been inspected; local compiler reproduction and public proof publication are complete; clean public-revision reproduction remains outstanding.
