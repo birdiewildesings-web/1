@@ -413,6 +413,25 @@ Lean references for Theorems 4–7: [ThreeLatticeSequence](../SignalY/ThreeLatti
 
 The root invariant is explicit in the state type. These results do not establish autonomous locking, an indefinite nontrivial oscillation, or novelty of the underlying closure and transport lemmas. The integrated construction is the subject of the research claim.
 
+### Theorem 8 (Join preservation)
+For arbitrary generator sets S,T, C(S∪T)=e_n[H(π(S)∪π(T))]. In particular, for closed S,T, π(S∨T)=π(S)∨π(T).
+
+Proof. Direct image preserves unions; Theorems 1 and 2 identify the projected hull and its residue representation. ∎
+
+### Theorem 9 (Repeated projection)
+For successive compatible truncations π_1,π_2, π_2(π_1(H(S)))=H(π_2(π_1(S))).
+
+Proof. Apply Theorem 1 successively to π_1 and π_2. ∎
+
+### Proposition 10 (Simultaneous locked correspondence)
+For a locked state with root R and carrier S, its advance retains R and has carrier membership equivalent both to exact projected membership of H(S) and to membership in H(π(S)).
+
+Proof. The advance copies the relation and identity witness. Theorem 2 supplies both membership equivalences. ∎
+
+Lean: [AffineLockedLattice](../SignalY/AffineLockedLattice.lean), stage_join and locked_exact_affine; [AffineRepeatedHorizon](../SignalY/AffineRepeatedHorizon.lean), repeated_horizon.
+
+These statements characterize a join-preserving carrier transformation with an independently retained relational invariant. They do not prove a nontrivial coupling between the root relation and the carrier. Join preservation and repeated projection follow from established closure principles; the integrated formalization is documented without claiming these consequences as new mathematics.
+
 ## Related work and scope of contribution
 
 The closure construction is an instance of generated subalgebra closure for the algebra with binary operation τ. Nation, Notes on Lattice Theory, §§2–3, treats this general construction, including the empty-set convention for signatures without constants. Burris and Sankappanavar, A Course in Universal Algebra (1981), Chapter II, §7, Theorem 7.3, establishes that coordinate projections of direct products are homomorphisms. Accordingly, the affine hull projection identity is not claimed as a new general theorem.
