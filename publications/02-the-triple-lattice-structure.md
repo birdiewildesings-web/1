@@ -183,6 +183,18 @@ The distinction from existing algebraic constructions is not yet sufficient to e
 
 The observation map (a,b)↦(a,b,a+b,a+2b) is exactly the generator-matrix representation of the established ternary [4,2,3] tetracode, as documented in the Error Correction Zoo entry below. Its two-position recovery property is therefore classical coding theory. The Signal Y construction concerns preservation of these observations under retained carrier projection and their simultaneous verification with reconstruction and affine-stage correspondence, not discovery of the code itself.
 
+### Shared glue bridge to E8 and the E6^4 Niemeier lattice
+
+Let C={T(a,b):a,b∈F_3}. The code has nine elements, dimension two and nonzero weight three. For L=A2 or E6 with roots of squared norm two, the discriminant group L*/L is cyclic of order three. Its nonzero classes have quadratic norm respectively 2/3 or 4/3 modulo 2Z. On four orthogonal copies, the discriminant quadratic form on a codeword of weight w is therefore 2w/3 or 4w/3 modulo 2Z. Both vanish for every codeword of C.
+
+Consequently C is an isotropic subgroup of the discriminant group of L^4. By the standard even-overlattice construction, the inverse image of C under the quotient map (L*)^4→(L*/L)^4 is an even overlattice of index nine. Its determinant is 3^4/9^2=1. For A2^4 this gives the unique positive-definite even unimodular rank-eight lattice E8. For E6^4 it gives the rank-24 Niemeier lattice with root system E6^4: every nonzero glue class has minimum squared norm 3·4/3=4, so no extra roots arise. The E8 construction has 24 originating roots and 216 added roots (eight nonzero codewords, each with 3^3 minimal representatives). The E6^4 construction retains 4·72=288 roots.
+
+This is a shared discriminant-code construction, not an identification of the two Euclidean lattices. The affine stage is the ternary linear code C, the exact stage is membership in C, and residue labels are discriminant classes modulo the base lattice. The two-position recovery theorem recovers the glue label, not an arbitrary Euclidean vector; recovering that vector requires retention of its base-lattice component relative to fixed coset representatives. The existing ternary word projection and the discriminant quotient must be distinguished until an explicit interface is proved.
+
+The finite conditions weight_three, a2_glue_even, e6_glue_even and index_det are checked in [LatticeGlue.lean](LatticeGlue.lean), using the existing Signal Y tetra operation. Native Lean 4.36.0 exited 0; the first three declarations report propext and the last is axiom-free. The discriminant-form and overlattice arguments above are written mathematical deductions using classical lattice theory, not yet complete Lean constructions.
+
+Sources: Conway and Sloane, Sphere Packings, Lattices and Groups, 3rd ed., chapters 7 and 16; https://errorcorrectionzoo.org/c/tetracode and https://errorcorrectionzoo.org/c/niemeier. 
+
 Additional references:
 - Albert, V. V. and Faist, P. (eds.), Error Correction Zoo, [4,2,3]₃ Tetracode (2026), https://errorcorrectionzoo.org/c/tetracode. Equation (1), generator matrix. The entry identifies classical lattice connections and cites Conway and Sloane, Sphere Packings, Lattices and Groups (1999), Chapter 7, p. 200 and Chapter 16, p. 408. These lattice connections are literature context, not verified Signal Y extensions.
 - J. B. Nation, Notes on Lattice Theory, 2017 version, §§2–3. https://math.hawaii.edu/~jb/lattice2017.pdf
