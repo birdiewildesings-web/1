@@ -337,6 +337,84 @@ The three lattices remain distinct.
 
 Their relationship is what is kept.
 
+## XI-A. Relational transport and universal composition
+
+## II. Relational transport
+
+For maps f:A→X and g:B→Y, define L(f,g)(R)(x,y) iff there exist a,b with R(a,b), f(a)=x and g(b)=y. Every originating witness transports, but reflection requires additional conditions.
+
+## III. Recovery
+
+Under injective endpoint maps, L(f,g)(R)(f(a),g(b)) iff R(a,b). Injectivity identifies the originating witnesses. See recovery and recover_relation.
+
+## IV. Composition
+
+For R:A×B→Prop and S:B×C→Prop, composition is existential quantification over a common intermediate witness. Transport commutes with composition when the intermediate encoding is injective. See composition and audit.
+
+## V. Universal composition condition
+
+The theorem SignalY.Audit.universal establishes that f:A→X is injective iff for all binary relations R,S on A and endpoints a,c, transported composition at f(a),f(c) is equivalent to originating composition at a,c.
+
+Necessity follows by considering singleton diagonal relations at a and b with f(a)=f(b). Their transported composition exists; reflection forces a=b. Sufficiency follows from composition and endpoint recovery. The theorem applies to arbitrary types, not merely finite carriers.
+
+
+
+## XI-B. Locked identity and repeated movement
+
+
+
+Let f and g be injective representations of the originating domains.
+
+Let R and T be two relations between those domains.
+
+The theorem `locked_transition` establishes that equivalence of their transported representations is equivalent to equality of their originating relations.
+
+Formally,
+
+[∀x,y : Transport(f,g,R)(x,y) ⇔ Transport(f,g,T)(x,y)]
+
+⇔ R = T.
+
+Injectivity ensures that distinguishable originating elements remain distinguishable within their representations.
+
+Consequently, equality of the transported relationships can be traced backward to equality of their originating relationships.
+
+This provides a complementary form of relational locking.
+
+Rather than retaining identity solely through a state definition, identity is established through the mathematical conditions of relational transport.
+
+## VI. Continuity Across an Indexed History
+
+Consider a sequence of relations
+
+R₀, R₁, R₂, …
+
+indexed by natural numbers.
+
+Suppose every successive pair satisfies the transported equivalence condition under the specified injective endpoint representations.
+
+The declaration `locked_history` establishes
+
+Rᵢ = R₀
+
+for every natural-number index i.
+
+The proof proceeds by induction.
+
+The originating relation is retained through each successive equivalence.
+
+This result is not restricted to a predetermined finite number of transitions.
+
+Its applicability depends upon the stated equivalence condition holding at every transition.
+
+The history remains relationally continuous under these conditions.
+
+
+
+## XI-C. Additional formal connections
+
+The theorem `stage_join` in [AffineLockedLattice.lean](../SignalY/AffineLockedLattice.lean) identifies residue-stage membership of the union of generators with the affine join of their projected images. The theorem `locked_exact_affine` establishes root identity together with equivalence of exact-stage, advanced-carrier and projected affine-hull membership. These are conjunctions of verified properties, not evidence of autonomous physical locking. Positive-width advances reduce carrier width; indefinite nontrivial oscillation is not established.
+
 ## References
 
 [1] James. The Relational Universe: Signal Y. Preliminary research manuscript, November 2026.
