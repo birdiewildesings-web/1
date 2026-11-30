@@ -38,7 +38,17 @@ The foundational unit is **A / B / R**.
 | $B$ | Related structure |
 | $R$ | Relation between the two structures |
 
-A and B remain distinguishable. A relation can be transported along maps, recovered under appropriate hypotheses, and composed with other relations.
+A and B remain distinguishable.
+
+In the additive specialization, the affine locked relationship is
+
+$
+B-A=r,\qquad L_r=\{(A,B):B-A=r\}.
+$
+
+Common translation preserves the displacement $r$. On an additive abelian group, general affine movement is $[a,b,c]=a-b+c$, with no distinguished origin required. These are mathematical foundations; the general heap development is discussed in the newer working manuscript and is not asserted to be newly certified by this repository.
+
+ A relation can be transported along maps, recovered under appropriate hypotheses, and composed with other relations.
 
 For maps $f:A\to X$ and $g:B\to Y$, relational transport is defined by
 
@@ -79,6 +89,11 @@ $$
 
 The locked state retains a relation equal to its fixed root while the carrier advances. The integration declaration `locked_exact_affine` connects root identity with exact and projected affine membership. See the [architecture specification](ARCHITECTURE.md#5-locked-referent) for the formal definition.
 
+## Core mathematical results
+
+- `SignalY.Audit.universal`: injectivity is equivalent to preservation and reflection of arbitrary relational composition under a common representation map.
+- `SignalY.AffineLockedLattice.locked_exact_affine`: fixed root identity, exact-stage membership and projected affine membership agree under the stated carrier hypotheses.
+
 ## 03 — Mathematical library
 
 | Area | Selected source |
@@ -106,7 +121,7 @@ $$
 
 *Active research manuscript · Work in progress · Continuously updated*
 
-Current published version: **9.41**. The manuscript is updated as mathematical proofs, lattice integrations and formal verification progress. It remains preliminary and subject to revision.
+Current repository working draft: **9.41**. Working Draft 19 (145 pages) is prepared separately; its PDF has not yet been uploaded. The manuscript is updated as mathematical proofs, lattice integrations and formal verification progress. It remains preliminary and subject to revision.
 
 [Publication index](publications/README.md) · [Supporting formal sources](publications/)
 
