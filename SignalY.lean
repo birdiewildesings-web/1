@@ -1,21 +1,29 @@
--- Affine starting points; the locked referent and three lattice cycle are transitive dependencies.
+-- README section order: affine first, preserve the locked referent, then verify movement and recovery.
+-- These are readable entry points, not a claim that every imported proof is mathematically independent.
+
+-- 1. Affine foundation; retain the displacement and ternary movement.
 import SignalY.CrossAffine
 import SignalY.AffineGrowth
+import SignalY.AffineHeap
 
--- Relation transport, composition, packing and replay.
+-- 2. Locked referent; affine / exact / residue lattice alignment.
+import SignalY.AffineLockedLattice
+import SignalY.ThreeLatticeSequence
+
+-- 3. Relational transport and composition.
 import SignalY.CompressedComposition
 import SignalY.TelescopingBundle
 
--- Mathematical applications on explicit carriers.
-import SignalY.QuarkRecovery
-import SignalY.AffineAtomicRecovery
-
--- Continuity, journaling and guarded witness recovery.
-import SignalY.JournalBinding
+-- 4. Recovery boundaries, guarded replay and linear reconstruction.
+import SignalY.AffineLinearReconstruction
 import SignalY.GuardedWitness
+import SignalY.JournalBinding
 
--- Euclidean lattice extensions and recoverable affine coordinates.
+-- 5. Euclidean, Niemeier and Leech extensions.
 import SignalY.NiemeierKernel
 import SignalY.NiemeierSignedEndpoint
 import SignalY.LeechParameterAudit
-import SignalY.AffineLinearReconstruction
+
+-- 6. Mathematical application carriers.
+import SignalY.QuarkRecovery
+import SignalY.AffineAtomicRecovery
