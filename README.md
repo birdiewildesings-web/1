@@ -227,22 +227,21 @@ The default Lake targets are the core and external Lean libraries; `Audit.lean` 
 
 | Subject | Source |
 | :--- | :--- |
-| Relational continuity and tetracode | [`RelationalContinuity`](SignalY/RelationalContinuity.lean) · [`Proof001`](SignalYExternal/Proof001.lean) |
+| Affine lattice | [`AffineLattice`](SignalY/AffineLattice.lean) |
+| Exact subset lattice | [`ExactSubset`](SignalY/ExactSubset.lean) |
+| Residue cylinder lattice | [`ResidueCylinder`](SignalY/ResidueCylinder.lean) |
+| Locked referent and three-lattice sequencing | [`AffineLockedLattice`](SignalY/AffineLockedLattice.lean) · [`ThreeLatticeSequence`](SignalY/ThreeLatticeSequence.lean) |
+| Affine Euclidean recovery | [`AffineEuclideanRecovery`](SignalY/AffineEuclideanRecovery.lean) |
+| Relational continuity and tetracode | [`RelationalContinuity`](SignalY/RelationalContinuity.lean) |
 | Affine projection and backward alignment | [`AffineProjection`](SignalY/AffineProjection.lean) · [`AffineBackwardAlignment`](SignalY/AffineBackwardAlignment.lean) |
 | Movement and composition | [`MovementAdjunction`](SignalY/MovementAdjunction.lean) · [`MovementComposition`](SignalY/MovementComposition.lean) |
 | Projection boundaries | [`ProjectionBoundary`](SignalY/ProjectionBoundary.lean) |
 | Recovery and replay | [`RelationRecovery`](SignalY/RelationRecovery.lean) · [`RelationReplay`](SignalY/RelationReplay.lean) |
 | Exact compression | [`FastRecovery`](SignalY/FastRecovery.lean) · [`CompressedTransport`](SignalY/CompressedTransport.lean) |
 | Bundled relationships | [`TelescopingBundle`](SignalY/TelescopingBundle.lean) |
-| Atomic and periodic mathematical models | [`AtomicRelations`](SignalY/AtomicRelations.lean) · [`AtomicConfiguration`](SignalY/AtomicConfiguration.lean) |
-| Conservation and history models | [`AtomicConservation`](SignalY/AtomicConservation.lean) · [`NuclearTransition`](SignalY/NuclearTransition.lean) · [`AtomicHistory`](SignalY/AtomicHistory.lean) |
 | Affine heap and observation | [`AffineHeap`](SignalY/AffineHeap.lean) · [`AffineObservationNest`](SignalY/AffineObservationNest.lean) |
 | Affine-linear recovery | [`AffineLinearCarrier`](SignalY/AffineLinearCarrier.lean) · [`AffineLinearReconstruction`](SignalY/AffineLinearReconstruction.lean) |
-| Euclidean and E₈ recovery | [`AffineEuclideanRecovery`](SignalY/AffineEuclideanRecovery.lean) · [`E8Construction`](SignalY/E8Construction.lean) · [`E8Triple`](SignalY/E8Triple.lean) |
-| Niemeier contracts and recovery | [`NiemeierRustContract`](SignalY/NiemeierRustContract.lean) · [`NiemeierRecovery`](SignalY/NiemeierRecovery.lean) |
-| Leech and residue parameters | [`Leech`](SignalY/Leech.lean) · [`LeechIndex`](SignalY/LeechIndex.lean) · [`LeechParameterAudit`](SignalY/LeechParameterAudit.lean) |
 | Guarded history and witnesses | [`GuardedHistory`](SignalY/GuardedHistory.lean) · [`GuardedWitness`](SignalY/GuardedWitness.lean) |
-| External mathematical constructions | [`SignalYExternal/`](SignalYExternal/) |
 
 </details>
 
