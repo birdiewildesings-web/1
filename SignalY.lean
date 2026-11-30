@@ -13,6 +13,7 @@ import SignalY.AffineMatrixAdjoint
 import SignalY.AffineLockedLattice
 import SignalY.AffineLockedContinuity
 import SignalY.AffineFiniteContinuity
+import SignalY.AffineFiniteRecovery
 import SignalY.ThreeLatticeSequence
 
 -- 3. Relational transport and composition.
