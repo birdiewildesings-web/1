@@ -9,6 +9,7 @@ import SignalYExternal.Proof007
 import SignalYExternal.Proof008
 import SignalYExternal.Proof009
 import SignalYExternal.Proof010
+import SignalYExternal.Proof011
 import SignalYExternal.Proof012
 import SignalYExternal.Proof013
 import SignalYExternal.Proof014
@@ -18,3 +19,5 @@ import SignalYExternal.Proof021
 import SignalYExternal.Proof036
 import SignalYExternal.Proof037
 import SignalYExternal.Proof038
+
+import SignalYExternal.NestedLockedBinding
