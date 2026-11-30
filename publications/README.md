@@ -4,7 +4,7 @@
 
 *Working Draft · Under Active Development*
 
-The linked PDF is a preliminary working draft, subject to revision as mathematical development and formal verification progress. Current working draft: **Version 25**.
+The linked PDF is a preliminary working draft, subject to revision as mathematical development and formal verification progress. Current working draft: **Version 36**.
 
 Formal definitions and proofs are maintained in [SignalY](../SignalY/) and [Audit.lean](../Audit.lean). Supporting Lean sources remain in this directory. Superseded manuscripts remain recoverable through Git history.
 

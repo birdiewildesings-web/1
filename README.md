@@ -161,7 +161,7 @@ $$
 
 *Active research manuscript · Work in progress · Continuously updated*
 
-The linked PDF is a preliminary working draft, subject to revision as mathematical development and formal verification progress. Current working draft: **Version 25**.
+The linked PDF is a preliminary working draft, subject to revision as mathematical development and formal verification progress. Current working draft: **Version 36**.
 
 [Publication index](publications/README.md) · [Supporting formal sources](publications/)
 
