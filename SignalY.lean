@@ -5,6 +5,8 @@
 import SignalY.CrossAffine
 import SignalY.AffineGrowth
 import SignalY.AffineHeap
+import SignalY.AffineMetric
+import SignalY.AffineOperator
 
 -- 2. Locked referent; affine / exact / residue lattice alignment.
 import SignalY.AffineLockedLattice
