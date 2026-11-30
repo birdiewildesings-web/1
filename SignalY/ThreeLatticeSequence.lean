@@ -3,7 +3,7 @@ import SignalY.RelationRecovery
 import SignalY.ExactSubset
 open SignalY.Recovery SignalY.RecursiveAffine SignalY.AffineProjection SignalY.CylinderConnection
 namespace SignalY.ThreeLatticeSequence
- def exactStage (n k : Nat) (s : Word (k+n) -> Prop) := Growth.image (truncate n k) (Hull s)
+ def exactStage (n k : Nat) (s : Word (k+n) -> Prop) := Image n k (Hull s)
  def residueStage (n k : Nat) (s : Word (k+n) -> Prop) := ResidueImage n k (Hull s)
  theorem cycle (n k : Nat) (s : Word (k+n) -> Prop) (p : Word n) :
     (exactStage n k s p <-> residueStage n k s (encode n p)) /\
