@@ -18,6 +18,7 @@ import SignalY.AffineRetainedHistory
 import SignalY.AffineIndexedWitness
 import SignalY.AffineTwoStepWitness
 import SignalY.AffinePathWitness
+import SignalY.AffinePathComposition
 import SignalY.ThreeLatticeSequence
 
 -- 3. Relational transport and composition.
