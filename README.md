@@ -161,7 +161,7 @@ $$
 
 *Active research manuscript · Work in progress · Continuously updated*
 
-Current repository working draft: **9.41**. Working Draft 19 (145 pages) is prepared separately; its PDF has not yet been uploaded. The manuscript is updated as mathematical proofs, lattice integrations and formal verification progress. It remains preliminary and subject to revision.
+The linked PDF is a preliminary working draft, subject to revision as mathematical development and formal verification progress. Working Draft 25 is prepared locally; the repository PDF has not yet been replaced.
 
 [Publication index](publications/README.md) · [Supporting formal sources](publications/)
 
