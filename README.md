@@ -1,235 +1,196 @@
 <div align="center">
 
-<img src="https://github.com/birdiewildesings-web.png?size=200" width="110" alt="Signal Y profile mark">
+<img src="https://github.com/birdiewildesings-web.png?size=200" width="96" alt="Signal Y profile mark">
 
 # SIGNAL Y
 
-**Relational mathematics · Representation · Movement · Continuity**
+**A relational mathematical framework**
 
-Affine invariance / Relational composition / Exact recovery
+*Affine structure · Representation · Composition · Recovery*
 
-[**Read the research paper**](publications/SignalY.pdf) &nbsp; · &nbsp; [Architecture](ARCHITECTURE.md) &nbsp; · &nbsp; [Verification](#verification)
+[Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
-<sub>James · Signal Y Research · [@hunt4referent](https://x.com/hunt4referent)</sub>
+**James** · Signal Y Research
 
-<br>
-
-![Lean](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research](https://img.shields.io/badge/Research-Active-B59A55?style=flat-square)
+![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square)
 
 </div>
 
 ---
 
-## Affine foundation
+## Overview
 
-For an additive abelian group $G$,
+Signal Y develops relational mathematics from a fixed affine reference, followed by explicit changes of representation, recovery conditions, and formal verification. Its working sequence is **affine first**: preserve the locked relation, trace transformations, and distinguish recoverable information from information lost by projection.
+
+The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY.pdf) is **Working Draft 50** and remains subject to revision.
+
+## 1 · Affine foundation
+
+Let $G$ be an additive abelian group. The locked displacement relation is
 
 $$
 B-A=r,\qquad L_r=\{(A,B)\in G^2:B-A=r\}.
 $$
 
+Common translation preserves the displacement:
+
 $$
 (B+t)-(A+t)=r.
 $$
+
+The associated affine ternary operation is
 
 $$
 [a,b,c]=a-b+c.
 $$
 
-$$
-[a,b,b]=[b,b,a]=a,\qquad [a,b,a]=2a-b.
-$$
+It admits identity, repeated movement, nesting, and backward recovery:
 
 $$
-[[a,b,c],d,e]=[a,b,[c,d,e]].
+\begin{aligned}
+[a,b,b]&=[b,b,a]=a,\\
+[a,b,a]&=2a-b,\\
+[[a,b,c],d,e]&=[a,b,[c,d,e]].
+\end{aligned}
 $$
 
-For $x=[a,b,c]$,
+For $x=[a,b,c]$:
 
 $$
 a=x-c+b,\qquad b=a+c-x,\qquad c=x-a+b.
 $$
 
-These are algebraic consequences of the additive foundation, not new public Lean certification claims.
+These are algebraic consequences of the stated additive assumptions; this summary does not assert a new public Lean verification of these formulas.
 
-## Affine-first architecture
+## 2 · Locked referent and three-lattice architecture
 
-The three lattices have distinct operations and are connected through explicit membership and projection relationships.
+The root relation remains fixed as carrier membership advances across the affine, exact-subset, and residue representations.
 
 ```mermaid
 flowchart TD
-    G["Generators"] --> A["Affine hull"]
-    A --> E["Exact projected image"]
-    E --> C["Residue representation"]
-    C --> P["Projected affine hull"]
-    P --> N["Next advance"]
-    N -. "Retained history / conditional recovery" .-> G
-    R["Locked root relation"] --- A
-    R --- P
+    Root["Locked root relation · B − A = r"]
+    A["Affine closure / hull"]
+    E["Exact image and membership"]
+    C["Compatible residue representation"]
+    P["Projected affine closure"]
+    N["Next aligned state"]
+    Root --- A
+    Root --- P
+    A --> E --> C --> P --> N
+    N -. "History retained; recovery when justified" .-> A
 ```
 
-| Structure | Mathematical role | Source |
-| --- | --- | --- |
-| Affine lattice | Closure, intersection and affine join | [AffineLattice](SignalY/AffineLattice.lean) |
-| Exact subset lattice | Membership, union, intersection and image | [ExactSubset](SignalY/ExactSubset.lean) |
-| Residue cylinder | Nested residues and compatible projection | [ResidueCylinder](SignalY/ResidueCylinder.lean) |
-| Locked referent | Root identity and aligned stage membership | [AffineLockedLattice](SignalY/AffineLockedLattice.lean) |
-| Sequencing | Repeated advances between the three structures | [ThreeLatticeSequence](SignalY/ThreeLatticeSequence.lean) |
+| Structure | Role | Lean source |
+| :--- | :--- | :--- |
+| Affine lattice | Closure, intersection, affine join | [`AffineLattice`](SignalY/AffineLattice.lean) |
+| Exact subset | Membership, union, intersection, image | [`ExactSubset`](SignalY/ExactSubset.lean) |
+| Residue cylinder | Nested residues and projection compatibility | [`ResidueCylinder`](SignalY/ResidueCylinder.lean) |
+| Locked referent | Root identity and stage alignment | [`AffineLockedLattice`](SignalY/AffineLockedLattice.lean) |
+| Three-lattice sequencing | Movement between the structures | [`ThreeLatticeSequence`](SignalY/ThreeLatticeSequence.lean) |
 
-For the defined ternary-word carriers, projection commutes with affine closure:
+For the defined ternary-word carriers, the affine hull commutes with projection:
 
 $$
 \pi(\operatorname{Hull}(S))=\operatorname{Hull}(\pi(S)).
 $$
 
-[AffineProjection.lean](SignalY/AffineProjection.lean) — `hull_projection`.
+**Lean:** [`hull_projection`](SignalY/AffineProjection.lean)
 
-The locked state retains a relation equal to its fixed root while the carrier advances. The integration declaration `locked_exact_affine` connects root identity with exact and projected affine membership. See the [architecture specification](ARCHITECTURE.md#5-locked-referent) for the formal definition.
+The declaration [`locked_exact_affine`](SignalY/AffineLockedLattice.lean) connects root identity, exact-stage membership and projected affine membership. Dimension parameters are suppressed here; see the [formal architecture](ARCHITECTURE.md#5-locked-referent).
 
+## 3 · Relational composition and preservation
 
----
-
-## Core theorems
-
-### Relational transport
-
-For $f:A\to X$, $g:B\to Y$ and $R\subseteq A\times B$,
+**Relation lift.** Given $f:A\to X$, $g:B\to Y$, and $R\subseteq A\times B$:
 
 $$
-L_{f,g}(R)(x,y)\iff \exists a,b,\ R(a,b)\land f(a)=x\land g(b)=y.
+L_{f,g}(R)(x,y)\iff\exists a,b,\ R(a,b)\land f(a)=x\land g(b)=y.
 $$
 
-For injective $f,g$,
+When $f$ and $g$ are injective,
 
 $$
 L_{f,g}(R)(f(a),g(b))\iff R(a,b).
 $$
 
-[Audit.lean](Audit.lean) — `SignalY.Audit.recovery`
+**Lean:** [`SignalY.Audit.recovery`](Audit.lean)
 
-### Heterogeneous composition
-
-For relations $R\subseteq A\times B$, $S\subseteq B\times C$ and maps $f:A\to X$, $g:B\to Y$, $h:C\to Z$, injectivity of $g$ suffices for
+**Composition across different domains.** For $R\subseteq A\times B$, $S\subseteq B\times C$, and an injective intermediate map $g:B\to Y$:
 
 $$
 L_{f,h}(R;S)=L_{f,g}(R);L_{g,h}(S).
 $$
 
-Equality here means pointwise equivalence of relations. Neither endpoint map needs to be injective for this identity.
+Neither endpoint map is required to be injective for this identity.
 
-[Audit.lean](Audit.lean) — `SignalY.Audit.composition`
+**Lean:** [`SignalY.Audit.composition`](Audit.lean)
 
-### Universal composition
-
-Write $L_f=L_{f,f}$ and $(R;S)(a,c)\iff\exists b,\ R(a,b)\land S(b,c)$.
+**Universal composition criterion.** With $L_f=L_{f,f}$ and $(R;S)(a,c)\iff\exists b,\ R(a,b)\land S(b,c)$:
 
 $$
 f\text{ injective}\iff
-\Bigl[\forall R,S,a,c,\ ((L_f(R);L_f(S))(f(a),f(c))\iff(R;S)(a,c))\Bigr].
+\forall R,S,a,c,\quad
+\bigl((L_f(R);L_f(S))(f(a),f(c))\iff(R;S)(a,c)\bigr).
 $$
 
-The quantified relations are binary relations on the domain of $f$; the inner equivalence is the property quantified on the right.
+**Lean:** [`SignalY.Audit.universal`](Audit.lean)
 
-[Audit.lean](Audit.lean) — `SignalY.Audit.universal`
+## 4 · Recovery and its boundaries
 
-### Locked affine integration
-
-For a locked state $s$, projected word $p$ and $s'=\operatorname{advance}(s)$,
-
-$$
-s'.\mathrm{relation}=\mathrm{root},
-$$
-
-$$
-\operatorname{exactStage}(s,p)\iff s'.\mathrm{carrier}(p),
-$$
-
-$$
-s'.\mathrm{carrier}(p)\iff\operatorname{Hull}(\operatorname{Image}(s.\mathrm{carrier}))(p).
-$$
-
-Dimension parameters are suppressed in this notation.
-
-[AffineLockedLattice.lean](SignalY/AffineLockedLattice.lean) — `locked_exact_affine`
-
-## Recovery and projection boundaries
-
-For the defined ternary-word projection, direct images satisfy
+Not every map retains enough information for backward recovery. In particular, direct image preserves inclusion but need not preserve intersections as equality:
 
 $$
 \pi(S\cap T)\subseteq\pi(S)\cap\pi(T).
 $$
 
-Equality can fail: distinct words can share a projected parent. The repository proves an explicit counterexample and rejects injectivity of this truncation.
+The public proof provides a counterexample in which distinct children share the same projected parent.
 
-[ProjectionBoundary.lean](SignalY/ProjectionBoundary.lean) — `projection_not_meet`; [Audit.lean](Audit.lean) — `SignalY.Audit.projection_rejection`.
+**Lean:** [`projection_not_meet`](SignalY/ProjectionBoundary.lean), [`projection_rejection`](Audit.lean)
 
-Exact packing, in contrast, satisfies
-
-$$
-\operatorname{unpack}(\operatorname{pack}(z))=z.
-$$
-
-The universal composition criterion is instantiated for packed natural numbers, encoded elements and bundled atom states. These are mathematical models, not empirical physical validation.
-
-[Audit.lean](Audit.lean) — `compressed_instance`, `element_instance`, `atomic_instance`
-
-## Mathematical library
-
-<details>
-<summary>Browse mathematical library</summary>
-
-| Area | Selected source |
-| --- | --- |
-| Relational continuity and tetracode | [RelationalContinuity](SignalY/RelationalContinuity.lean), [Proof001](SignalYExternal/Proof001.lean) |
-| Affine projection and backward alignment | [AffineProjection](SignalY/AffineProjection.lean), [AffineBackwardAlignment](SignalY/AffineBackwardAlignment.lean) |
-| Movement and composition | [MovementAdjunction](SignalY/MovementAdjunction.lean), [MovementComposition](SignalY/MovementComposition.lean) |
-| Projection boundaries | [ProjectionBoundary](SignalY/ProjectionBoundary.lean) |
-| Relation recovery and replay | [RelationRecovery](SignalY/RelationRecovery.lean), [RelationReplay](SignalY/RelationReplay.lean) |
-| Exact carrier compression | [FastRecovery](SignalY/FastRecovery.lean), [CompressedTransport](SignalY/CompressedTransport.lean) |
-| Bundled relationships | [TelescopingBundle](SignalY/TelescopingBundle.lean) |
-| Atomic and periodic mathematical models | [AtomicRelations](SignalY/AtomicRelations.lean), [AtomicConfiguration](SignalY/AtomicConfiguration.lean) |
-| Conservation, transitions and history | [AtomicConservation](SignalY/AtomicConservation.lean), [NuclearTransition](SignalY/NuclearTransition.lean), [AtomicHistory](SignalY/AtomicHistory.lean) |
-| External mathematical constructions | [SignalYExternal](SignalYExternal/) |
-
-Exact packing and projection are not interchangeable: packing admits exact recovery of the encoded natural number, whereas projection retains specified projected information.
+By contrast, exact packing of natural numbers has a round trip:
 
 $$
 \operatorname{unpack}(\operatorname{pack}(z))=z.
 $$
 
-</details>
+Composition preservation is also instantiated for packed naturals, encoded elements, and bundled atom states in [`Audit.lean`](Audit.lean). These are mathematical models, not experimental claims about physical systems.
 
+## 5 · Research publication
 
----
+**[The Relational Universe — Signal Y (PDF)](publications/SignalY.pdf)**
 
-## Research publication
+> **Working Draft 50** · Active research · Subject to revision
 
-> **[The Relational Universe — Signal Y (PDF)](publications/SignalY.pdf)**
+The manuscript develops the framework and its ongoing extensions. A result described in the manuscript is not automatically a proof admitted by the public Lean build.
 
-*Active research manuscript · Work in progress · Continuously updated*
+[Publication notes](publications/README.md) · [Architecture and mathematical definitions](ARCHITECTURE.md)
 
-The linked PDF is a preliminary working draft, subject to revision as mathematical development and formal verification progress. Current working draft: **Version 50**.
-
-[Publication index](publications/README.md) · [Supporting formal sources](publications/)
-
-## System layers
+## 6 · Implementation and verification
 
 | Layer | Responsibility |
-| --- | --- |
+| :--- | :--- |
 | **Signal Y** | Mathematical definitions and relationships |
-| **Lean** | Formal proof checking |
+| **Lean** | Checking stated formal declarations |
+| **Rust** | Native implementation; equivalence is a separate verification obligation |
 | **Tracework** | Execution and integration |
-| **Rust** | Native implementation; equivalence remains a separate verification obligation |
-| **Ledger** | Observation, witness ancestry and recovery |
+| **Ledger** | Retained observation, ancestry, and recovery information |
 
-Development proceeds from a bounded problem through A/B/R identification, backward tracing to generators, affine-first operations, verification, and retention of the resulting relationship for subsequent work.
+### Verification
 
-Unresolved relationships remain available for further investigation. Incorrect conclusions are retired without erasing their observational ancestry.
+| Evidence | Status and boundary |
+| :--- | :--- |
+| Published-source Lean build | 213 jobs; exit code 0 **at the recorded checkpoint** |
+| Universal composition theorem | Axiom-free **at the recorded audit** |
+| External Lean library | 20 direct imports |
+| Rust / Lean equivalence | Separate obligation; not certified by the historical Lean build |
+| Exceptional Euclidean lattice integration | Not asserted complete in the public README |
 
-## Getting started
+[Recorded build checkpoint (`040fa1f`)](https://github.com/birdiewildesings-web/1/commit/040fa1fa1846b5c068b59b635a6975985f27db29) · [Verification notes](ARCHITECTURE.md#12-verification-and-source)
 
-Install [Lean via Elan](https://lean-lang.org/install/) and Git. The repository pins Lean 4.36.0 in [lean-toolchain](lean-toolchain).
+The historical checkpoint is evidence for its source revision only. It is not a fresh build result for the current head.
+
+### Build from source
+
+Install [Lean through Elan](https://lean-lang.org/install/) and Git. The repository pins Lean 4.36.0 in [`lean-toolchain`](lean-toolchain).
 
 ```sh
 git clone https://github.com/birdiewildesings-web/1.git signal-y
@@ -238,50 +199,52 @@ lake build
 lake env lean Audit.lean
 ```
 
-The default Lake build includes both libraries. The standalone audit is checked separately.
+The default Lake targets are the core and external Lean libraries; `Audit.lean` is checked separately.
 
-
----
-
-## Verification
-
-| Evidence | Recorded status |
-| --- | --- |
-| Published-source Lean build | 213 jobs; exit code 0 at the linked checkpoint |
-| Universal composition theorem | Axiom-free at the recorded audit |
-| External library | 20 direct imports |
-| Rust implementation equivalence | Separate verification obligation |
-
-[Recorded build checkpoint — 040fa1f](https://github.com/birdiewildesings-web/1/commit/040fa1fa1846b5c068b59b635a6975985f27db29) · [Full verification notes](ARCHITECTURE.md#12-verification-and-source)
-
-The recorded build applies to its source revision, not automatically to subsequent changes. The public repository contains the Lean mathematical layer; native Rust execution, the proof container and Ledger integration are separate development work. Exceptional Euclidean lattice integration is not asserted complete here.
-
-## Repository map
+## 7 · Source index
 
 <details>
-<summary>Browse repository contents</summary>
+<summary><strong>Mathematical modules</strong></summary>
 
-| Path | Contents |
-| --- | --- |
-| [SignalY.lean](SignalY.lean) | Core library entry point |
-| [SignalY/](SignalY/) | Core definitions and theorems |
-| [SignalYExternal.lean](SignalYExternal.lean) | External library entry point |
-| [SignalYExternal/](SignalYExternal/) | External mathematical modules |
-| [Audit.lean](Audit.lean) | Relational transport and composition audit |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Detailed definitions and architecture |
-| [publications/](publications/) | Research manuscripts and supporting sources |
-| [lakefile.toml](lakefile.toml) | Build configuration |
-| [archive/](archive/) | Historical source |
+| Subject | Source |
+| :--- | :--- |
+| Relational continuity and tetracode | [`RelationalContinuity`](SignalY/RelationalContinuity.lean) · [`Proof001`](SignalYExternal/Proof001.lean) |
+| Affine projection and backward alignment | [`AffineProjection`](SignalY/AffineProjection.lean) · [`AffineBackwardAlignment`](SignalY/AffineBackwardAlignment.lean) |
+| Movement and composition | [`MovementAdjunction`](SignalY/MovementAdjunction.lean) · [`MovementComposition`](SignalY/MovementComposition.lean) |
+| Projection boundaries | [`ProjectionBoundary`](SignalY/ProjectionBoundary.lean) |
+| Recovery and replay | [`RelationRecovery`](SignalY/RelationRecovery.lean) · [`RelationReplay`](SignalY/RelationReplay.lean) |
+| Exact compression | [`FastRecovery`](SignalY/FastRecovery.lean) · [`CompressedTransport`](SignalY/CompressedTransport.lean) |
+| Bundled relationships | [`TelescopingBundle`](SignalY/TelescopingBundle.lean) |
+| Atomic and periodic mathematical models | [`AtomicRelations`](SignalY/AtomicRelations.lean) · [`AtomicConfiguration`](SignalY/AtomicConfiguration.lean) |
+| Conservation and history models | [`AtomicConservation`](SignalY/AtomicConservation.lean) · [`NuclearTransition`](SignalY/NuclearTransition.lean) · [`AtomicHistory`](SignalY/AtomicHistory.lean) |
+| External mathematical constructions | [`SignalYExternal/`](SignalYExternal/) |
 
 </details>
 
-## Licensing
+<details>
+<summary><strong>Repository layout</strong></summary>
 
-Software, formal proof source and technical documentation are licensed under the [MIT License](LICENSE). The research manuscript is separately licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [publication license notice](publications/README.md#license). Copyright © 2026 James.
+| Path | Purpose |
+| :--- | :--- |
+| [`SignalY.lean`](SignalY.lean) | Core library entry |
+| [`SignalY/`](SignalY/) | Definitions and proofs |
+| [`SignalYExternal.lean`](SignalYExternal.lean) | External library entry |
+| [`SignalYExternal/`](SignalYExternal/) | External modules |
+| [`Audit.lean`](Audit.lean) | Transport and composition audit |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Formal structure |
+| [`publications/`](publications/) | Manuscript and accompanying material |
+| [`lakefile.toml`](lakefile.toml) | Build configuration |
+| [`archive/`](archive/) | Historical material |
 
-## Research review
+</details>
 
-Mathematical corrections, reproducible proof checks and counterexamples are welcome through [GitHub issues](https://github.com/birdiewildesings-web/1/issues). Include the relevant declaration, source revision and reproduction steps where possible.
+## Licensing and review
+
+The software, formal proof sources, and technical documentation are provided under the [MIT License](LICENSE). The research manuscript has a separate [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license; see the [publication notice](publications/README.md#license).
+
+Copyright © 2026 James.
+
+Mathematical corrections, counterexamples and reproducible verification reports are welcome through [GitHub issues](https://github.com/birdiewildesings-web/1/issues). Include the declaration, source revision and reproduction steps.
 
 ---
 
@@ -289,8 +252,6 @@ Mathematical corrections, reproducible proof checks and counterexamples are welc
 
 **SIGNAL Y**
 
-Observation · Relation · Movement · Continuity
-
-*Part of the Tracework architecture.*
+*Affine first · Preserve the referent · Verify the movement · Retain continuity*
 
 </div>
