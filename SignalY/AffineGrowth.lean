@@ -1,9 +1,9 @@
-import Lean
+import SignalY.CrossAffine
 namespace Tracework.AffineGrowth
  abbrev F := Fin 3
  abbrev P := F × F
  abbrev Q := P × F
- def third (a b : P) : P := (a.1+a.1-b.1,a.2+a.2-b.2)
+ def third (a b : P) : P := Tracework.Affine.third a b
  def third3 (a b : Q) : Q := (third a.1 b.1,a.2+a.2-b.2)
  def project (x : Q) : P := x.1
  def embed (x : P) : Q := (x,0)
