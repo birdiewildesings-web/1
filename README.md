@@ -91,7 +91,7 @@ flowchart TD
 For the defined ternary-word carriers, the affine hull commutes with projection:
 
 $$
-\pi(\operatorname{Hull}(S))=\operatorname{Hull}(\pi(S)).
+\pi(\mathrm{Hull}(S))=\mathrm{Hull}(\pi(S)).
 $$
 
 **Lean:** [`hull_projection`](SignalY/AffineProjection.lean)
@@ -149,7 +149,7 @@ The public proof provides a counterexample in which distinct children share the 
 By contrast, exact packing of natural numbers has a round trip:
 
 $$
-\operatorname{unpack}(\operatorname{pack}(z))=z.
+\mathrm{unpack}(\mathrm{pack}(z))=z.
 $$
 
 Composition preservation is also instantiated for packed naturals, encoded elements, and bundled atom states in [`Audit.lean`](Audit.lean). These are mathematical models, not experimental claims about physical systems.
