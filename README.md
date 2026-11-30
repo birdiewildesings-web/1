@@ -1,20 +1,32 @@
 <div align="center">
 
-<img src="https://github.com/birdiewildesings-web.png?size=200" width="96" alt="Signal Y profile mark">
+<img src="https://github.com/birdiewildesings-web.png?size=200" width="110" alt="Signal Y profile mark">
 
-# SIGNAL Y
+# S I G N A L &nbsp; Y
 
-**A relational mathematical framework**
+**Relational mathematics · Representation · Movement · Continuity**
 
-*Affine structure · Representation · Composition · Recovery*
+*Affine invariance · Relational composition · Exact recovery*
 
-[Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+[**Read the research paper**](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 **James** · Signal Y Research
 
-![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square)
+![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research status](https://img.shields.io/badge/Status-Active_Research-B59A55?style=flat-square) ![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square)
 
 </div>
+
+---
+
+## Research publication
+
+**[The Relational Universe — Signal Y (PDF)](publications/SignalY.pdf)**
+
+> **Working Draft 102** · Active research · Subject to revision
+
+The manuscript develops the framework and its ongoing extensions. A result described in the manuscript is not automatically a proof admitted by the public Lean build.
+
+[Publication notes](publications/README.md) · [Architecture and mathematical definitions](ARCHITECTURE.md)
 
 ---
 
@@ -24,7 +36,9 @@ Signal Y develops relational mathematics from a fixed affine reference, followed
 
 The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY.pdf) is **Working Draft 102** and remains subject to revision.
 
-## 1 · Affine foundation
+## 01 — Affine foundation
+
+The foundational unit is **A / B / R**: distinguish the related structures and retain their relation.
 
 Let $G$ be an additive abelian group. The locked displacement relation is
 
@@ -62,7 +76,9 @@ $$
 
 These are algebraic consequences of the stated additive assumptions; this summary does not assert a new public Lean verification of these formulas.
 
-## 2 · Locked referent and three-lattice architecture
+---
+
+## 02 — Locked referent and three-lattice architecture
 
 The root relation remains fixed as carrier membership advances across the affine, exact-subset, and residue representations.
 
@@ -98,7 +114,9 @@ $$
 
 The declaration [`locked_exact_affine`](SignalY/AffineLockedLattice.lean) connects root identity, exact-stage membership and projected affine membership. Dimension parameters are suppressed here; see the [formal architecture](ARCHITECTURE.md#5-locked-referent).
 
-## 3 · Relational composition and preservation
+---
+
+## 03 — Relational composition and preservation
 
 **Relation lift.** Given $f:A\to X$, $g:B\to Y$, and $R\subseteq A\times B$:
 
@@ -134,7 +152,7 @@ $$
 
 **Lean:** [`SignalY.Audit.universal`](Audit.lean)
 
-## 4 · Recovery and its boundaries
+## 04 — Recovery and its boundaries
 
 Not every map retains enough information for backward recovery. In particular, direct image preserves inclusion but need not preserve intersections as equality:
 
@@ -154,17 +172,9 @@ $$
 
 Composition preservation is also instantiated for packed naturals, encoded elements, and bundled atom states in [`Audit.lean`](Audit.lean). These are mathematical models, not experimental claims about physical systems.
 
-## 5 · Research publication
+---
 
-**[The Relational Universe — Signal Y (PDF)](publications/SignalY.pdf)**
-
-> **Working Draft 102** · Active research · Subject to revision
-
-The manuscript develops the framework and its ongoing extensions. A result described in the manuscript is not automatically a proof admitted by the public Lean build.
-
-[Publication notes](publications/README.md) · [Architecture and mathematical definitions](ARCHITECTURE.md)
-
-## 6 · Implementation and verification
+## 05 — Implementation and verification
 
 | Layer | Responsibility |
 | :--- | :--- |
@@ -190,7 +200,10 @@ The manuscript develops the framework and its ongoing extensions. A result descr
 
 The historical checkpoint is evidence for its source revision only. The November 30, 2026 local source integration was built against [commit `126c001`](https://github.com/birdiewildesings-web/1/commit/126c001fdd3928fd67fe16fb5bcfc052736834a1); this is a local Lean build, not a GitHub Actions or CI assertion. Some finite computational certificates use `native_decide`, and Lean reports standard axiom dependencies for other declarations. Rust implementation equivalence remains unverified by these Lean builds.
 
-### Build from source
+<details>
+<summary><strong>Build from source</strong></summary>
+
+
 
 Install [Lean through Elan](https://lean-lang.org/install/) and Git. The repository pins Lean 4.36.0 in [`lean-toolchain`](lean-toolchain).
 
@@ -203,7 +216,11 @@ lake env lean Audit.lean
 
 The default Lake targets are the core and external Lean libraries; `Audit.lean` is checked separately.
 
-## 7 · Source index
+</details>
+
+---
+
+## Source index
 
 <details>
 <summary><strong>Mathematical modules</strong></summary>
