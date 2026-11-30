@@ -22,7 +22,7 @@
 
 Signal Y develops relational mathematics from a fixed affine reference, followed by explicit changes of representation, recovery conditions, and formal verification. Its working sequence is **affine first**: preserve the locked relation, trace transformations, and distinguish recoverable information from information lost by projection.
 
-The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY.pdf) is **Working Draft 50** and remains subject to revision.
+The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY.pdf) is **Working Draft 82** and remains subject to revision.
 
 ## 1 · Affine foundation
 
@@ -158,7 +158,7 @@ Composition preservation is also instantiated for packed naturals, encoded eleme
 
 **[The Relational Universe — Signal Y (PDF)](publications/SignalY.pdf)**
 
-> **Working Draft 50** · Active research · Subject to revision
+> **Working Draft 82** · Active research · Subject to revision
 
 The manuscript develops the framework and its ongoing extensions. A result described in the manuscript is not automatically a proof admitted by the public Lean build.
 
