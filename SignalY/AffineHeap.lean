@@ -1,4 +1,4 @@
-import SignalY.AffineSignedResidue
+import SignalY.ThreeLatticeSequence
 namespace SignalY.AffineHeap
 open SignalY.ThreeLatticeSequence
 
