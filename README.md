@@ -1,26 +1,26 @@
 <div align="center">
 
-# S I G N A L &nbsp; Y
+<img src="https://github.com/birdiewildesings-web.png?size=200" width="110" alt="Signal Y profile mark">
 
-### Relational mathematics · Representation · Movement · Continuity
+# SIGNAL Y
 
-**Affine invariance · Relational composition · Exact recovery**
+**Relational mathematics · Representation · Movement · Continuity**
 
-![Lean](https://img.shields.io/badge/Lean-4.36.0-315C83?style=flat-square)
-![License: MIT](https://img.shields.io/badge/Code-MIT-blue?style=flat-square)
-![Paper: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-blue?style=flat-square)
-![Research](https://img.shields.io/badge/Research-Active-B59A55?style=flat-square)
-![Method](https://img.shields.io/badge/Method-Affine%20first-444444?style=flat-square)
+Affine invariance / Relational composition / Exact recovery
 
-[Research papers](publications/README.md) · [Mathematical architecture](ARCHITECTURE.md) · [Formal library](SignalY/) · [Verification](#verification)
+[**Read the research paper**](publications/SignalY.pdf) &nbsp; · &nbsp; [Architecture](ARCHITECTURE.md) &nbsp; · &nbsp; [Verification](#verification)
 
-**James** · Signal Y Research · [@hunt4referent](https://x.com/hunt4referent)
+<sub>James · Signal Y Research · [@hunt4referent](https://x.com/hunt4referent)</sub>
+
+<br>
+
+![Lean](https://img.shields.io/badge/Lean-4.36.0-444444?style=flat-square) ![Research](https://img.shields.io/badge/Research-Active-B59A55?style=flat-square)
 
 </div>
 
 ---
 
-## 01 — Affine foundation
+## Affine foundation
 
 For an additive abelian group $G$,
 
@@ -52,7 +52,7 @@ $$
 
 These are algebraic consequences of the additive foundation, not new public Lean certification claims.
 
-## 02 — Affine-first architecture
+## Affine-first architecture
 
 The three lattices have distinct operations and are connected through explicit membership and projection relationships.
 
@@ -83,7 +83,10 @@ $$
 
 The locked state retains a relation equal to its fixed root while the carrier advances. The integration declaration `locked_exact_affine` connects root identity with exact and projected affine membership. See the [architecture specification](ARCHITECTURE.md#5-locked-referent) for the formal definition.
 
-## Core mathematical theorems
+
+---
+
+## Core theorems
 
 ### Relational transport
 
@@ -134,7 +137,10 @@ Dimension parameters are suppressed in this notation.
 
 [AffineLockedLattice.lean](SignalY/AffineLockedLattice.lean) — `locked_exact_affine`
 
-## 03 — Mathematical library
+## Mathematical library
+
+<details>
+<summary>Browse mathematical library</summary>
 
 | Area | Selected source |
 | --- | --- |
@@ -155,9 +161,14 @@ $$
 \operatorname{unpack}(\operatorname{pack}(z))=z.
 $$
 
-## 04 — Research publication
+</details>
 
-**[The Relational Universe — Signal Y (PDF)](publications/SignalY.pdf)**
+
+---
+
+## Research publication
+
+> **[The Relational Universe — Signal Y (PDF)](publications/SignalY.pdf)**
 
 *Active research manuscript · Work in progress · Continuously updated*
 
@@ -165,7 +176,7 @@ The linked PDF is a preliminary working draft, subject to revision as mathematic
 
 [Publication index](publications/README.md) · [Supporting formal sources](publications/)
 
-## 05 — System layers
+## System layers
 
 | Layer | Responsibility |
 | --- | --- |
@@ -178,7 +189,7 @@ Development proceeds from a bounded problem through A/B/R identification, backwa
 
 Unresolved relationships remain available for further investigation. Incorrect conclusions are retired without erasing their observational ancestry.
 
-## 06 — Getting started
+## Getting started
 
 Install [Lean via Elan](https://lean-lang.org/install/) and Git. The repository pins Lean 4.36.0 in [lean-toolchain](lean-toolchain).
 
@@ -191,13 +202,16 @@ lake env lean Audit.lean
 
 The default Lake build includes both libraries. The standalone audit is checked separately.
 
+
+---
+
 ## Verification
 
 | Evidence | Recorded status |
 | --- | --- |
 | Published-source Lean build | 213 jobs; exit code 0 at the linked checkpoint |
 | Universal composition theorem | Axiom-free at the recorded audit |
-| External library | 20 imported modules |
+| External library | 19 direct imports |
 | Rust implementation equivalence | Separate verification obligation |
 
 [Recorded build checkpoint — 040fa1f](https://github.com/birdiewildesings-web/1/commit/040fa1fa1846b5c068b59b635a6975985f27db29) · [Full verification notes](ARCHITECTURE.md#12-verification-and-source)
@@ -205,6 +219,9 @@ The default Lake build includes both libraries. The standalone audit is checked 
 The recorded build applies to its source revision, not automatically to subsequent changes. The public repository contains the Lean mathematical layer; native Rust execution, the proof container and Ledger integration are separate development work. Exceptional Euclidean lattice integration is not asserted complete here.
 
 ## Repository map
+
+<details>
+<summary>Browse repository contents</summary>
 
 | Path | Contents |
 | --- | --- |
@@ -217,6 +234,8 @@ The recorded build applies to its source revision, not automatically to subseque
 | [publications/](publications/) | Research manuscripts and supporting sources |
 | [lakefile.toml](lakefile.toml) | Build configuration |
 | [archive/](archive/) | Historical source |
+
+</details>
 
 ## Licensing
 
