@@ -1,113 +1,21 @@
-import SignalY.RelationalContinuity
-import SignalY.ExactSubset
-import SignalY.ResidueCylinder
+-- Affine starting points; the locked referent and three lattice cycle are transitive dependencies.
 import SignalY.CrossAffine
 import SignalY.AffineGrowth
-import SignalY.RecursiveAffine
-import SignalY.AffineLattice
-import SignalY.AffineProjection
-import SignalY.CylinderConnection
-import SignalY.MovementBridge
-import SignalY.MovementAdjunction
-import SignalY.MovementComposition
-import SignalY.ProjectionBoundary
-import SignalY.PeriodicBridge
-import SignalY.AtomicRelations
-import SignalY.AtomicLattice
-import SignalY.AtomicCylinder
-import SignalY.CarrierRefinement
-import SignalY.CarrierLattice
-import SignalY.CarrierRelation
-import SignalY.RelationBoundary
-import SignalY.RelationRecovery
-import SignalY.RelationReplay
-import SignalY.CompositionReplay
-import SignalY.AtomicConstitution
-import SignalY.AtomicMovement
-import SignalY.ElectronShell
-import SignalY.Orbital
-import SignalY.Occupancy
-import SignalY.ElectronCounting
-import SignalY.NestedPopulation
-import SignalY.ElectronAllocation
-import SignalY.PeriodicFilling
-import SignalY.PeriodicSequence
-import SignalY.AtomicConfiguration
-import SignalY.ExtendedSequence
-import SignalY.GeneratedSequence
-import SignalY.GeneratedCoverage
-import SignalY.UnboundedCapacity
-import SignalY.SubshellOrder
-import SignalY.DiagonalOrder
-import SignalY.GenerationBoundary
-import SignalY.InternalOrder
-import SignalY.GlobalOrder
-import SignalY.DiagonalProof
-import SignalY.CompleteOrder
-import SignalY.ExtendedCarrier
-import SignalY.CarrierCompatibility
-import SignalY.CarrierCapacity
-import SignalY.CarrierCompression
-import SignalY.MinimalCarrier
-import SignalY.CompressionContinuity
-import SignalY.FastWidth
-import SignalY.FastWidthProof
-import SignalY.FastRecovery
-import SignalY.CompressedTransport
+
+-- Relation transport, composition, packing and replay.
 import SignalY.CompressedComposition
 import SignalY.TelescopingBundle
-import SignalY.AtomicConservation
-import SignalY.AtomicInteraction
-import SignalY.NuclearTransition
-import SignalY.AtomicNuclearBridge
-import SignalY.QuarkCharge
+
+-- Mathematical applications on explicit carriers.
 import SignalY.QuarkRecovery
-import SignalY.AtomicHistory
-
-import SignalY.AffineBackwardAlignment
-
-import SignalY.AffineRepeatedHorizon
-import SignalY.ThreeLatticeSequence
-import SignalY.AffineLockedLattice
-import SignalY.AffineEuclideanRecovery
-
-import SignalY.WolframComparison
-
 import SignalY.AffineAtomicRecovery
 
-import SignalY.AffineLockBundle
+-- Continuity, journaling and guarded witness recovery.
 import SignalY.JournalBinding
 import SignalY.GuardedWitness
-import SignalY.GuardedHistory
-import SignalY.NiemeierGlue
-import SignalY.NiemeierInverse
-import SignalY.NiemeierBinding
-import SignalY.NiemeierRecovery
 
-import SignalY.AffineGlueRecovery
-import SignalY.NiemeierSpan
+-- Euclidean lattice extensions and recoverable affine coordinates.
 import SignalY.NiemeierKernel
-import SignalY.NiemeierRustContract
-
-import SignalY.NiemeierTetraContract
-import SignalY.NiemeierPackedBinding
-import SignalY.NiemeierWitnessHistory
-import SignalY.NiemeierEndpointBinding
-import SignalY.NiemeierBoundedHistory
 import SignalY.NiemeierSignedEndpoint
-
-import SignalY.LeechFullRankAudit
-
-import SignalY.LeechGolayAdditionAudit
-
-import SignalY.LeechIndex
 import SignalY.LeechParameterAudit
-
-import SignalY.AffineHeap
-
-import SignalY.AffineObservation
-
-import SignalY.AffineObservationNest
-
-import SignalY.AffineLinearCarrier
 import SignalY.AffineLinearReconstruction
