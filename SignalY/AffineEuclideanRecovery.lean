@@ -1,4 +1,4 @@
-import SignalY.AffineLockedLattice
+import SignalY.SignedCarrierRecovery
 namespace EuclideanFamilies
 def aNorm (a b : Int) : Int := 2*(a*a) - 2*(a*b) + 2*(b*b)
 theorem a2_even (a b : Int) : aNorm a b = 2*(a*a-a*b+b*b) := by
