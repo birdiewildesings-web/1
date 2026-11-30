@@ -4,7 +4,7 @@
 
 ### Relational mathematics · Representation · Movement · Continuity
 
-**A formal research framework for recoverable relationships.**
+**Affine invariance · Relational composition · Exact recovery**
 
 ![Lean](https://img.shields.io/badge/Lean-4.36.0-315C83?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/Code-MIT-blue?style=flat-square)
@@ -20,43 +20,37 @@
 
 ---
 
-## Overview
+## 01 — Affine foundation
 
-Signal Y is a Lean formalization of recoverable relationships across changes in mathematical representation and carrier. It investigates what can be preserved, recovered and continued when a structure moves.
-
-The research begins with observation, distinguishes the related structures, and makes the conditions for continuity explicit. The affine structure anchors the locked referent; additional mathematical structures are connected through defined operations and proved relationships.
-
-> Structures move. The relationship is what is kept.
-
-## 01 — Foundations
-
-The foundational unit is **A / B / R**.
-
-| Symbol | Meaning |
-| :---: | :--- |
-| $A$ | Source structure |
-| $B$ | Related structure |
-| $R$ | Relation between the two structures |
-
-A and B remain distinguishable.
-
-In the additive specialization, the affine locked relationship is
-
-$
-B-A=r,\qquad L_r=\{(A,B):B-A=r\}.
-$
-
-Common translation preserves the displacement $r$. On an additive abelian group, general affine movement is $[a,b,c]=a-b+c$, with no distinguished origin required. These are mathematical foundations; the general heap development is discussed in the newer working manuscript and is not asserted to be newly certified by this repository.
-
- A relation can be transported along maps, recovered under appropriate hypotheses, and composed with other relations.
-
-For maps $f:A\to X$ and $g:B\to Y$, relational transport is defined by
+For an additive abelian group $G$,
 
 $$
-L_{f,g}(R)(x,y)=\exists a,b,\ R(a,b)\land f(a)=x\land g(b)=y.
+B-A=r,\qquad L_r=\{(A,B)\in G^2:B-A=r\}.
 $$
 
-A central result in [Audit.lean](Audit.lean), `SignalY.Audit.universal`, establishes that injectivity of a common representation map is equivalent to preservation and reflection of relational composition for arbitrary binary relations at represented endpoints.
+$$
+(B+t)-(A+t)=r.
+$$
+
+$$
+[a,b,c]=a-b+c.
+$$
+
+$$
+[a,b,b]=[b,b,a]=a,\qquad [a,b,a]=2a-b.
+$$
+
+$$
+[[a,b,c],d,e]=[a,b,[c,d,e]].
+$$
+
+For $x=[a,b,c]$,
+
+$$
+a=x-c+b,\qquad b=a+c-x,\qquad c=x-a+b.
+$$
+
+These are algebraic consequences of the additive foundation, not new public Lean certification claims.
 
 ## 02 — Affine-first architecture
 
@@ -89,10 +83,56 @@ $$
 
 The locked state retains a relation equal to its fixed root while the carrier advances. The integration declaration `locked_exact_affine` connects root identity with exact and projected affine membership. See the [architecture specification](ARCHITECTURE.md#5-locked-referent) for the formal definition.
 
-## Core mathematical results
+## Core mathematical theorems
 
-- `SignalY.Audit.universal`: injectivity is equivalent to preservation and reflection of arbitrary relational composition under a common representation map.
-- `SignalY.AffineLockedLattice.locked_exact_affine`: fixed root identity, exact-stage membership and projected affine membership agree under the stated carrier hypotheses.
+### Relational transport
+
+For $f:A\to X$, $g:B\to Y$ and $R\subseteq A\times B$,
+
+$$
+L_{f,g}(R)(x,y)\iff \exists a,b,\ R(a,b)\land f(a)=x\land g(b)=y.
+$$
+
+For injective $f,g$,
+
+$$
+L_{f,g}(R)(f(a),g(b))\iff R(a,b).
+$$
+
+[Audit.lean](Audit.lean) — `SignalY.Audit.recovery`
+
+### Universal composition
+
+Write $L_f=L_{f,f}$ and $(R;S)(a,c)\iff\exists b,\ R(a,b)\land S(b,c)$.
+
+$$
+f\text{ injective}\iff
+\forall R,S,a,c,\ (L_f(R);L_f(S))(f(a),f(c))\iff(R;S)(a,c).
+$$
+
+The quantified relations are binary relations on the domain of $f$; the inner equivalence is the property quantified on the right.
+
+[Audit.lean](Audit.lean) — `SignalY.Audit.universal`
+
+### Locked affine integration
+
+For a locked state $s$, projected word $p$ and $s'=\operatorname{advance}(s)$,
+
+$$
+s'.\mathrm{relation}=\mathrm{root},
+$$
+
+$$
+\operatorname{exactStage}(s,p)\iff s'.\mathrm{carrier}(p),
+$$
+
+$$
+s'.\mathrm{carrier}(p)\iff\operatorname{Hull}(\operatorname{Image}(s.\mathrm{carrier}))(p).
+$$
+
+Dimension parameters are suppressed in this notation.
+
+[AffineLockedLattice.lean](SignalY/AffineLockedLattice.lean) — `locked_exact_affine`
 
 ## 03 — Mathematical library
 
@@ -158,7 +198,6 @@ The default Lake build includes both libraries. The standalone audit is checked 
 | Published-source Lean build | 213 jobs; exit code 0 at the linked checkpoint |
 | Universal composition theorem | Axiom-free at the recorded audit |
 | External library | 20 imported modules |
-| Lean 100 Theorems comparison | 0/100 recorded comparative coverage |
 | Rust implementation equivalence | Separate verification obligation |
 
 [Recorded build checkpoint — 040fa1f](https://github.com/birdiewildesings-web/1/commit/040fa1fa1846b5c068b59b635a6975985f27db29) · [Full verification notes](ARCHITECTURE.md#12-verification-and-source)
