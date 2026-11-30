@@ -22,6 +22,7 @@ import SignalY.AffinePathComposition
 import SignalY.AffinePathAssociativity
 import SignalY.AffineReceiptLedger
 import SignalY.AffineReceiptAncestry
+import SignalY.AffineReceiptPrefix
 import SignalY.ThreeLatticeSequence
 
 -- 3. Relational transport and composition.
