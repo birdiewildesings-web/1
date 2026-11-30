@@ -12,6 +12,7 @@ import SignalY.AffineMatrixAdjoint
 -- 2. Locked referent; affine / exact / residue lattice alignment.
 import SignalY.AffineLockedLattice
 import SignalY.AffineLockedContinuity
+import SignalY.AffineFiniteContinuity
 import SignalY.ThreeLatticeSequence
 
 -- 3. Relational transport and composition.
