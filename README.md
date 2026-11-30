@@ -63,6 +63,7 @@ flowchart TD
     E --> C["Residue representation"]
     C --> P["Projected affine hull"]
     P --> N["Next advance"]
+    N -. "Retained history / conditional recovery" .-> G
     R["Locked root relation"] --- A
     R --- P
 ```
@@ -80,6 +81,8 @@ For the defined ternary-word carriers, projection commutes with affine closure:
 $$
 \pi(\operatorname{Hull}(S))=\operatorname{Hull}(\pi(S)).
 $$
+
+[AffineProjection.lean](SignalY/AffineProjection.lean) — `hull_projection`.
 
 The locked state retains a relation equal to its fixed root while the carrier advances. The integration declaration `locked_exact_affine` connects root identity with exact and projected affine membership. See the [architecture specification](ARCHITECTURE.md#5-locked-referent) for the formal definition.
 
@@ -104,13 +107,25 @@ $$
 
 [Audit.lean](Audit.lean) — `SignalY.Audit.recovery`
 
+### Heterogeneous composition
+
+For relations $R\subseteq A\times B$, $S\subseteq B\times C$ and maps $f:A\to X$, $g:B\to Y$, $h:C\to Z$, injectivity of $g$ suffices for
+
+$$
+L_{f,h}(R;S)=L_{f,g}(R);L_{g,h}(S).
+$$
+
+Equality here means pointwise equivalence of relations. Neither endpoint map needs to be injective for this identity.
+
+[Audit.lean](Audit.lean) — `SignalY.Audit.composition`
+
 ### Universal composition
 
 Write $L_f=L_{f,f}$ and $(R;S)(a,c)\iff\exists b,\ R(a,b)\land S(b,c)$.
 
 $$
 f\text{ injective}\iff
-\forall R,S,a,c,\ (L_f(R);L_f(S))(f(a),f(c))\iff(R;S)(a,c).
+\Bigl[\forall R,S,a,c,\ ((L_f(R);L_f(S))(f(a),f(c))\iff(R;S)(a,c))\Bigr].
 $$
 
 The quantified relations are binary relations on the domain of $f$; the inner equivalence is the property quantified on the right.
@@ -136,6 +151,28 @@ $$
 Dimension parameters are suppressed in this notation.
 
 [AffineLockedLattice.lean](SignalY/AffineLockedLattice.lean) — `locked_exact_affine`
+
+## Recovery and projection boundaries
+
+For the defined ternary-word projection, direct images satisfy
+
+$$
+\pi(S\cap T)\subseteq\pi(S)\cap\pi(T).
+$$
+
+Equality can fail: distinct words can share a projected parent. The repository proves an explicit counterexample and rejects injectivity of this truncation.
+
+[ProjectionBoundary.lean](SignalY/ProjectionBoundary.lean) — `projection_not_meet`; [Audit.lean](Audit.lean) — `SignalY.Audit.projection_rejection`.
+
+Exact packing, in contrast, satisfies
+
+$$
+\operatorname{unpack}(\operatorname{pack}(z))=z.
+$$
+
+The universal composition criterion is instantiated for packed natural numbers, encoded elements and bundled atom states. These are mathematical models, not empirical physical validation.
+
+[Audit.lean](Audit.lean) — `compressed_instance`, `element_instance`, `atomic_instance`
 
 ## Mathematical library
 
@@ -183,6 +220,7 @@ The linked PDF is a preliminary working draft, subject to revision as mathematic
 | **Signal Y** | Mathematical definitions and relationships |
 | **Lean** | Formal proof checking |
 | **Tracework** | Execution and integration |
+| **Rust** | Native implementation; equivalence remains a separate verification obligation |
 | **Ledger** | Observation, witness ancestry and recovery |
 
 Development proceeds from a bounded problem through A/B/R identification, backward tracing to generators, affine-first operations, verification, and retention of the resulting relationship for subsequent work.
@@ -211,7 +249,7 @@ The default Lake build includes both libraries. The standalone audit is checked 
 | --- | --- |
 | Published-source Lean build | 213 jobs; exit code 0 at the linked checkpoint |
 | Universal composition theorem | Axiom-free at the recorded audit |
-| External library | 19 direct imports |
+| External library | 20 direct imports |
 | Rust implementation equivalence | Separate verification obligation |
 
 [Recorded build checkpoint — 040fa1f](https://github.com/birdiewildesings-web/1/commit/040fa1fa1846b5c068b59b635a6975985f27db29) · [Full verification notes](ARCHITECTURE.md#12-verification-and-source)
