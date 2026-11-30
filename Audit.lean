@@ -2,7 +2,8 @@ import SignalY
 set_option autoImplicit false
 namespace SignalY.Audit
 universe u v w x y z
-def Lift {A : Type u} {B : Type v} {X : Type x} {Y : Type y} (f : A -> X) (g : B -> Y) (r : A -> B -> Prop) (a : X) (b : Y) : Prop := Exists fun i => Exists fun j => r i j /\ f i = a /\ g j = b
+def Lift {A : Type u} {B : Type v} {X : Type x} {Y : Type y} (f : A -> X) (g : B -> Y) (r : A -> B -> Prop) (a : X) (b : Y) : Prop :=
+  SignalY.RelationalTransport.Lift f g r a b
  theorem recovery {A : Type u} {B : Type v} {X : Type x} {Y : Type y} (f : A -> X) (g : B -> Y) (hf : forall a b, f a = f b -> a = b) (hg : forall a b, g a = g b -> a = b) (r : A -> B -> Prop) (a : A) (b : B) : Lift f g r (f a) (g b) <-> r a b := by
   constructor
   . rintro ⟨i,j,h,hi,hj⟩

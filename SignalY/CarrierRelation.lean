@@ -1,7 +1,9 @@
 import SignalY.CarrierLattice
+import SignalY.RelationalTransport
 namespace SignalY.CarrierRelation
 open SignalY.Recovery
- def Transport {A B : Type} {n m : Nat} (f : A -> Word n) (g : B -> Word m) (r : Tracework.Rel A B) : Tracework.Rel (Word n) (Word m) := fun x y => Exists (fun a => Exists (fun b => And (r a b) (And (f a = x) (g b = y))))
+ def Transport {A B : Type} {n m : Nat} (f : A -> Word n) (g : B -> Word m) (r : Tracework.Rel A B) : Tracework.Rel (Word n) (Word m) :=
+  SignalY.RelationalTransport.Lift f g r
  theorem reverse_transport {A B : Type} {n m : Nat} (f : A -> Word n) (g : B -> Word m) (r : Tracework.Rel A B) (x : Word n) (y : Word m) : Transport g f (Tracework.rev r) y x <-> Transport f g r x y := by
   constructor
   . rintro ⟨b,a,h,hb,ha⟩; exact ⟨a,b,h,ha,hb⟩

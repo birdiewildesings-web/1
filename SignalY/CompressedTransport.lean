@@ -1,4 +1,5 @@
 import SignalY.FastRecovery
+import SignalY.RelationalTransport
 namespace SignalY.CompressedTransport
 open SignalY.Recovery SignalY.ExtendedCarrier SignalY.FastWidth SignalY.FastRecovery
  def Packed := Sigma Word
@@ -9,7 +10,8 @@ open SignalY.Recovery SignalY.ExtendedCarrier SignalY.FastWidth SignalY.FastReco
   have he := congrArg unpack h
   rw [roundtrip,roundtrip] at he
   exact he
- def transport (r : Nat -> Nat -> Prop) (x y : Packed) : Prop := Exists (fun a => Exists (fun b => r a b ∧ pack a = x ∧ pack b = y))
+ def transport (r : Nat -> Nat -> Prop) (x y : Packed) : Prop :=
+  SignalY.RelationalTransport.Lift pack pack r x y
  theorem relation_recovery (r : Nat -> Nat -> Prop) (a b : Nat) : transport r (pack a) (pack b) ↔ r a b := by
   constructor
   · rintro ⟨x,y,h,hx,hy⟩
