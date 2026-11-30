@@ -178,7 +178,9 @@ The manuscript develops the framework and its ongoing extensions. A result descr
 
 | Evidence | Status and boundary |
 | :--- | :--- |
-| Published-source Lean build | 213 jobs; exit code 0 **at the recorded checkpoint** |
+| Historical published-source build | 213 jobs; exit code 0 at its recorded checkpoint |
+| Local integration build (Lean 4.36.0) | **287 jobs, exit 0** for the source sync commit |
+| Additional six standalone Lean modules | **201 jobs, exit 0** for the six explicit targets |
 | Universal composition theorem | Axiom-free **at the recorded audit** |
 | External Lean library | 20 direct imports |
 | Rust / Lean equivalence | Separate obligation; not certified by the historical Lean build |
@@ -186,7 +188,7 @@ The manuscript develops the framework and its ongoing extensions. A result descr
 
 [Recorded build checkpoint (`040fa1f`)](https://github.com/birdiewildesings-web/1/commit/040fa1fa1846b5c068b59b635a6975985f27db29) · [Verification notes](ARCHITECTURE.md#12-verification-and-source)
 
-The historical checkpoint is evidence for its source revision only. It is not a fresh build result for the current head.
+The historical checkpoint is evidence for its source revision only. The November 30, 2026 local source integration was built against [commit `126c001`](https://github.com/birdiewildesings-web/1/commit/126c001fdd3928fd67fe16fb5bcfc052736834a1); this is a local Lean build, not a GitHub Actions or CI assertion. Some finite computational certificates use `native_decide`, and Lean reports standard axiom dependencies for other declarations. Rust implementation equivalence remains unverified by these Lean builds.
 
 ### Build from source
 
@@ -217,6 +219,12 @@ The default Lake targets are the core and external Lean libraries; `Audit.lean` 
 | Bundled relationships | [`TelescopingBundle`](SignalY/TelescopingBundle.lean) |
 | Atomic and periodic mathematical models | [`AtomicRelations`](SignalY/AtomicRelations.lean) · [`AtomicConfiguration`](SignalY/AtomicConfiguration.lean) |
 | Conservation and history models | [`AtomicConservation`](SignalY/AtomicConservation.lean) · [`NuclearTransition`](SignalY/NuclearTransition.lean) · [`AtomicHistory`](SignalY/AtomicHistory.lean) |
+| Affine heap and observation | [`AffineHeap`](SignalY/AffineHeap.lean) · [`AffineObservationNest`](SignalY/AffineObservationNest.lean) |
+| Affine-linear recovery | [`AffineLinearCarrier`](SignalY/AffineLinearCarrier.lean) · [`AffineLinearReconstruction`](SignalY/AffineLinearReconstruction.lean) |
+| Euclidean and E₈ recovery | [`AffineEuclideanRecovery`](SignalY/AffineEuclideanRecovery.lean) · [`E8Construction`](SignalY/E8Construction.lean) · [`E8Triple`](SignalY/E8Triple.lean) |
+| Niemeier contracts and recovery | [`NiemeierRustContract`](SignalY/NiemeierRustContract.lean) · [`NiemeierRecovery`](SignalY/NiemeierRecovery.lean) |
+| Leech and residue parameters | [`Leech`](SignalY/Leech.lean) · [`LeechIndex`](SignalY/LeechIndex.lean) · [`LeechParameterAudit`](SignalY/LeechParameterAudit.lean) |
+| Guarded history and witnesses | [`GuardedHistory`](SignalY/GuardedHistory.lean) · [`GuardedWitness`](SignalY/GuardedWitness.lean) |
 | External mathematical constructions | [`SignalYExternal/`](SignalYExternal/) |
 
 </details>
