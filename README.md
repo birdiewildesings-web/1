@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://github.com/birdiewildesings-web.png?size=200" width="110" alt="Signal Y profile mark">
+<img src="assets/signal-y-banner.jpg" width="100%" alt="Signal Y research banner with the three-lattice architecture">
 
 # S I G N A L &nbsp; Y
 
