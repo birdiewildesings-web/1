@@ -1,6 +1,5 @@
 import SignalY.ThreeLatticeSequence
 import SignalY.AffineLattice
-import SignalY.FastRecovery
 open SignalY.Recovery SignalY.RecursiveAffine SignalY.AffineProjection SignalY.ThreeLatticeSequence
 namespace SignalY.AffineLockedLattice
  theorem stage_join (n k : Nat) (s t : Word (k+n) -> Prop) (p : Word n) :
@@ -16,13 +15,4 @@ namespace SignalY.AffineLockedLattice
   And.intro (advance_locked s) (And.intro (cycle n k s.carrier p).1 (advance_alignment s p))
 #print axioms stage_join
 #print axioms locked_exact_affine
- def signedCode (z : Int) : Nat := if z < 0 then 2*z.natAbs-1 else 2*z.natAbs
- theorem signedCode_injective (a b : Int) (h : signedCode a = signedCode b) : a = b := by
-  unfold signedCode at h
-  split at h <;> split at h <;> omega
- theorem signed_carrier_recovery (z : Int) :
-    encode (SignalY.FastWidth.width (signedCode z)) (SignalY.ExtendedCarrier.carrier (SignalY.FastWidth.width (signedCode z)) (signedCode z)) = signedCode z :=
-  SignalY.FastRecovery.exact_recovery _
-#print axioms signedCode_injective
-#print axioms signed_carrier_recovery
 end SignalY.AffineLockedLattice
