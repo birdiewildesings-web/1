@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="assets/signal-y-banner.jpg" width="100%" alt="Signal Y research banner with the three-lattice architecture">
-
 # S I G N A L &nbsp; Y
 
 **Relational mathematics · Representation · Movement · Continuity**
