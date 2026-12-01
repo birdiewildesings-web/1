@@ -20,9 +20,9 @@
 
 **[The Relational Universe — Signal Y (PDF)](publications/SignalY.pdf)**
 
-> **Working Draft 183** · Active research · Subject to revision
+> **Working Draft 320** · Active research · Subject to revision
 
-The manuscript develops the framework and its ongoing extensions. A result described in the manuscript is not automatically a proof admitted by the public Lean build.
+The 296-page manuscript extends and consolidates the foundational reduction audit, preserving the mathematical development of Chapters 2-9. It follows the broad research sequence of the Wolfram Physics Project paper; subsection alignment remains provisional. Standard mathematical derivations and inspected Lean declarations are distinguished from newly compiled results. Version 320 claims no new Lean compilation.
 
 [Publication notes](publications/README.md) · [Architecture and mathematical definitions](ARCHITECTURE.md)
 
@@ -32,7 +32,7 @@ The manuscript develops the framework and its ongoing extensions. A result descr
 
 Signal Y develops relational mathematics from a fixed affine reference, followed by explicit changes of representation, recovery conditions, and formal verification. Its working sequence is **affine first**: preserve the locked relation, trace transformations, and distinguish recoverable information from information lost by projection.
 
-The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY.pdf) is **Working Draft 183** and remains subject to revision.
+The repository contains Lean definitions and proofs. The [research manuscript](publications/SignalY.pdf) is **Working Draft 320** and remains subject to revision.
 
 ## 01 — Affine foundation
 
