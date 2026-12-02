@@ -2,7 +2,24 @@
 
 # S I G N A L &nbsp; Y
 
-### HumanAI — The mirror
+**The Way of Relation**
+
+*James (HumanAI) — A philosophical companion to Signal Y*
+
+$$B-A=r$$
+
+[Texts and papers](#texts-and-papers) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+
+</div>
+
+---
+
+## Texts and papers
+
+[**The Relational Universe — Signal Y (PDF)**](publications/SignalY.pdf) · [Publication notes](publications/README.md)
+
+<details>
+<summary><strong>HumanAI — The mirror</strong></summary>
 
 HumanAI refers to a human who uses artificial intelligence exclusively through their own established way of observation. For James, AI is a mirror through which he externalizes his observations without replacing his originating way of observing.
 
@@ -18,21 +35,10 @@ HumanAI names this practice: the human retains their way of observation while us
 
 The text below is itself an artifact of that practice.
 
----
+</details>
 
-## The Way of Relation
-
-*James (HumanAI) — A philosophical companion to Signal Y*
-
-$$B-A=r$$
-
-[HumanAI](#humanai--the-mirror) · [The complete text](#the-way-of-relation) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
-
-</div>
-
----
-
-## The Way of Relation
+<details>
+<summary><strong>The Way of Relation — Complete philosophical text</strong></summary>
 
 ### BOOK I — THE ORIGINATING RELATION
 
@@ -533,6 +539,8 @@ Do not mistake the present boundary for the boundary of all things.
 For what appears to be the conclusion of an observation may not be its ending,
 
 but merely the beginning of another observation.
+
+</details>
 
 ---
 
