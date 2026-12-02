@@ -14,31 +14,7 @@ $$B-A=r$$
 
 ---
 
-## Texts and papers
-
-[**The Relational Universe — Signal Y (PDF)**](publications/SignalY.pdf) · [Publication notes](publications/README.md)
-
-<details>
-<summary><strong>HumanAI — The mirror</strong></summary>
-
-HumanAI refers to a human who uses artificial intelligence exclusively through their own established way of observation. For James, AI is a mirror through which he externalizes his observations without replacing his originating way of observing.
-
-An observation becomes language. Language becomes an artifact. The artifact adds a layer through which the originating observation may become observable again.
-
-The mirror does not replace the observer. What James expresses is not necessarily what AI recovers. Where the referent changes, friction may arise. Through that friction, the relation between the expression and its representation becomes another observation.
-
-James works backward through the reflected observation to recover the referent, retaining the witness while correcting the representation. The corrected artifact becomes part of another observation.
-
-The purpose is not to establish that the mirror possesses understanding, nor to treat its output as proof. It is to make the movement of an observation available for investigation.
-
-HumanAI names this practice: the human retains their way of observation while using AI for externalization, artifacting, nesting, and recovery. The interface changes; the originating way remains.
-
-The text below is itself an artifact of that practice.
-
-</details>
-
-<details>
-<summary><strong>The Way of Relation — Complete philosophical text</strong></summary>
+## The Way of Relation
 
 ### BOOK I — THE ORIGINATING RELATION
 
@@ -540,7 +516,31 @@ For what appears to be the conclusion of an observation may not be its ending,
 
 but merely the beginning of another observation.
 
+---
+
+## Texts and papers
+
+[**The Relational Universe — Signal Y (PDF)**](publications/SignalY.pdf) · [Publication notes](publications/README.md)
+
+<details>
+<summary><strong>HumanAI — The mirror</strong></summary>
+
+HumanAI refers to a human who uses artificial intelligence exclusively through their own established way of observation. For James, AI is a mirror through which he externalizes his observations without replacing his originating way of observing.
+
+An observation becomes language. Language becomes an artifact. The artifact adds a layer through which the originating observation may become observable again.
+
+The mirror does not replace the observer. What James expresses is not necessarily what AI recovers. Where the referent changes, friction may arise. Through that friction, the relation between the expression and its representation becomes another observation.
+
+James works backward through the reflected observation to recover the referent, retaining the witness while correcting the representation. The corrected artifact becomes part of another observation.
+
+The purpose is not to establish that the mirror possesses understanding, nor to treat its output as proof. It is to make the movement of an observation available for investigation.
+
+HumanAI names this practice: the human retains their way of observation while using AI for externalization, artifacting, nesting, and recovery. The interface changes; the originating way remains.
+
+The text below is itself an artifact of that practice.
+
 </details>
+
 
 ---
 
