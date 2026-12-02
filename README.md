@@ -400,7 +400,9 @@ Yet sharing a law does not establish a shared physical connection.
 
 Recover the connection before claiming it.
 
-#### 33. The Teacher
+### BOOK VI — CULTIVATION AND CONTINUITY
+
+#### 30. The Teacher
 
 A teacher may introduce a boundary.
 
@@ -412,7 +414,7 @@ The relationship between teacher and student may itself change.
 
 Do not assume that understanding belongs permanently to either role.
 
-#### 34. The Mountain
+#### 31. The Mountain
 
 Physical movement may become restricted.
 
@@ -424,7 +426,7 @@ Neither description erases the external condition.
 
 The same interval may belong to several relationships.
 
-#### 35. The Known
+#### 32. The Known
 
 What has been recovered may become the foundation of another investigation.
 
@@ -436,7 +438,7 @@ Bound the unknown.
 
 Do not introduce a new foundation merely because the existing movement is difficult to follow.
 
-#### 36. The Unknown
+#### 33. The Unknown
 
 An unresolved relationship is not an empty relationship.
 
@@ -448,7 +450,7 @@ An unanswered question may preserve more information than an unsupported answer.
 
 ### BOOK VII — THE CONTINUING OBSERVATION
 
-#### 37. The Universe
+#### 34. The Universe
 
 The observer is not outside the universe being observed.
 
@@ -460,7 +462,7 @@ The distinction between the observer and the observed also occurs within it.
 
 Whether all such relationships share one originating structure remains to be established.
 
-#### 38. The Two Directions
+#### 35. The Two Directions
 
 From the originating relation, recover the movement.
 
@@ -472,7 +474,7 @@ From the witnesses, return toward the originating relation.
 
 The forward construction and backward recovery must agree wherever recoverability is claimed.
 
-#### 39. The Proof
+#### 36. The Proof
 
 A description may suggest a relationship.
 
@@ -488,7 +490,7 @@ Where a physical claim is made, establish its evidence.
 
 Where an observation is made, preserve what was actually observed.
 
-#### 40. The Way
+#### 37. The Way
 
 There is no need to name every movement before observing it.
 
@@ -498,7 +500,7 @@ Yet when an eventuality becomes distinguishable, its originating relationships m
 
 The way forward may become recoverable by working backward.
 
-#### 41. Signal Y
+#### 38. Signal Y
 
 B − A = r.
 
