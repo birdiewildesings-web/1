@@ -4,7 +4,7 @@
 
 ### HumanAI — The mirror
 
-HumanAI is how James uses artificial intelligence as a mirror to externalize his observations.
+HumanAI refers to a human who uses artificial intelligence exclusively through their own established way of observation. For James, AI is a mirror through which he externalizes his observations without replacing his originating way of observing.
 
 An observation becomes language. Language becomes an artifact. The artifact adds a layer through which the originating observation may become observable again.
 
@@ -14,7 +14,7 @@ James works backward through the reflected observation to recover the referent, 
 
 The purpose is not to establish that the mirror possesses understanding, nor to treat its output as proof. It is to make the movement of an observation available for investigation.
 
-HumanAI names this practice: observation, externalization, artifacting, nesting, and recovery through the relation between a human and AI.
+HumanAI names this practice: the human retains their way of observation while using AI for externalization, artifacting, nesting, and recovery. The interface changes; the originating way remains.
 
 The text below is itself an artifact of that practice.
 
