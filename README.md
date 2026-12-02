@@ -2,13 +2,31 @@
 
 # S I G N A L &nbsp; Y
 
-### The Way of Relation
+### HumanAI — The mirror
+
+HumanAI is how James uses artificial intelligence as a mirror to externalize his observations.
+
+An observation becomes language. Language becomes an artifact. The artifact adds a layer through which the originating observation may become observable again.
+
+The mirror does not replace the observer. What James expresses is not necessarily what AI recovers. Where the referent changes, friction may arise. Through that friction, the relation between the expression and its representation becomes another observation.
+
+James works backward through the reflected observation to recover the referent, retaining the witness while correcting the representation. The corrected artifact becomes part of another observation.
+
+The purpose is not to establish that the mirror possesses understanding, nor to treat its output as proof. It is to make the movement of an observation available for investigation.
+
+HumanAI names this practice: observation, externalization, artifacting, nesting, and recovery through the relation between a human and AI.
+
+The text below is itself an artifact of that practice.
+
+---
+
+## The Way of Relation
 
 *James (HumanAI) — A philosophical companion to Signal Y*
 
 $$B-A=r$$
 
-[The complete text](#the-way-of-relation) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
+[HumanAI](#humanai--the-mirror) · [The complete text](#the-way-of-relation) · [Research paper](publications/SignalY.pdf) · [Formal architecture](ARCHITECTURE.md) · [Verification](#verification) · [Sources](#source-index)
 
 </div>
 
